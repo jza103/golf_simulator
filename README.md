@@ -10,7 +10,7 @@ An unofficial shot simulator and mechanics write-up for *Normal Golf Game*. It i
 
 ## Use it
 
-Open `index.html` in a browser. On a phone, use the hosted page if GitHub Pages is turned on for this repository.
+Hosted page, for phone or computer: <https://jza103.github.io/golf_simulator/>. You can also download `index.html` and open it in a browser.
 
 ## Build it
 
