@@ -2,7 +2,10 @@
 (function () {
 'use strict';
 const S = window.Sim, $ = id => document.getElementById(id), D2R = Math.PI / 180;
-const TYP_LOFT = { Driver: 15.5, Hybrid: 19, Iron: 32, Wedge: 44, Putter: 0 }; // typical launch angle at impact, centred stance
+const TYP_LOFT = { Driver: 18, Hybrid: 21.5, Iron: 34.5, Wedge: 46.5, Putter: 0 }; // typical launch angle the game reads at impact, centred stance
+const TYP_PATH = { Driver: -4.6, Hybrid: -4.3, Iron: -4, Wedge: -3.4, Putter: -2.1 }; // typical club path, degrees above level; about 15 lower with the golfer fully forward
+/* the game's Backspin readout: 6.75 * (launch - path / 2) * power. Thin and Topped show 0, a ground hit shows nothing */
+const backspin = () => st.contact === 'Ground' ? null : /Thin|Topped/.test(st.contact) ? 0 : Math.round(.675 * (st.loft - (TYP_PATH[st.club] - 15 * st.stance) / 2) * S.CLUBS[st.club].max * st.pow / 100) * 10;
 const LOFT_PER_STANCE = 16; // degrees lost with the golfer fully forward
 const LIES = ['Clean lie', 'Bunker', 'Tall grass'];
 let C, base, holes;
@@ -202,7 +205,8 @@ function sync() {
   const m = +(c.spinMax * c.spinMul * 10).toFixed(1); $('spinN').min = -m; $('spinN').max = m; $('spinN').disabled = m === 0; $('angleN').min = -c.angMax; $('angleN').max = c.angMax;
   setV('pow', st.pow, 0); setV('loft', st.loft, 1); setV('stance', st.stance, 2); setV('angle', st.angle, 1); setV('spin', st.spin, 1); setV('mph', st.mph, 0); setV('wait', st.wait, 1); $('lie').value = st.lie; $('powRaw').textContent = (c.max * st.pow / 100).toFixed(1) + ' of ' + c.max;
   $('oneSide').textContent = st.angle === 0 ? 'square' : st.angle > 0 ? 'left' : 'right'; $('curve').textContent = Math.abs(st.spin) < .05 ? 'none' : st.spin > 0 ? 'left' : 'right';
-  if (C) Panels.draw(st, curLie(), st.club === 'Driver' && C.surf(st.pos[0], st.pos[2]) === 6); $('pow').style.setProperty('--now', Panels.power(st.pow / 100)); $('needle').firstElementChild.style.fill = Panels.wind(st.mph);
+  const bs = backspin(), bt = bs === null ? '--' : (bs ? '≈ ' : '') + String(bs).replace('-', '−').replace(/(\d)(\d{3})$/, '$1,$2') + ' rpm'; $('bspin').textContent = bt;
+  if (C) Panels.draw(st, curLie(), st.club === 'Driver' && C.surf(st.pos[0], st.pos[2]) === 6, bt); $('pow').style.setProperty('--now', Panels.power(st.pow / 100)); $('needle').firstElementChild.style.fill = Panels.wind(st.mph);
   const rel = norm(st.windTo - st.aim); $('needle').setAttribute('transform', 'rotate(' + rel + ')'); $('needle').style.opacity = st.mph < .5 ? .25 : 1; const al = Math.cos(rel * D2R) * st.mph, cr = Math.sin(rel * D2R) * st.mph; $('windTxt').textContent = st.mph < .5 ? 'Calm' : [Math.abs(al) > .5 ? Math.abs(al).toFixed(0) + ' mph ' + (al > 0 ? 'helping' : 'into you') : '', Math.abs(cr) > .5 ? Math.abs(cr).toFixed(0) + ' mph to the ' + (cr > 0 ? 'right' : 'left') : ''].filter(Boolean).join(', '); dial.setAttribute('aria-valuenow', rel.toFixed(0));
   if (C) { const r = aimRel(); setV('aim', r, 1); if (Math.abs(r) < .05) $('aimN').value = '0.0'; $('aimTxt').textContent = Math.abs(r) < .05 ? 'at the pin' : Math.abs(r).toFixed(1) + '° ' + (r > 0 ? 'left' : 'right') + ' of the pin'; }
   needPred = true; if ($('btnCaddie').disabled) cadJob++;

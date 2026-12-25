@@ -1,7 +1,7 @@
 /* Live figures and the drift lab for the write-up tab. Every number is computed from sim.js / real.js in the page. */
 (function () {
 'use strict';
-const S = window.Sim, R = window.Real, $ = id => document.getElementById(id), LF = { Driver: 15.5, Hybrid: 19, Iron: 32, Wedge: 44, Putter: 0 };
+const S = window.Sim, R = window.Real, $ = id => document.getElementById(id), LF = { Driver: 18, Hybrid: 21.5, Iron: 34.5, Wedge: 46.5, Putter: 0 };
 const NS = 'http://www.w3.org/2000/svg', el = (t, a, p, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt !== undefined) e.textContent = txt; if (p) p.appendChild(e); return e; };
 /* one line chart: series [{name, pts:[[x,y]]}], direct labels at line ends, crosshair readout, table underneath */
 function chart(host, o) {
