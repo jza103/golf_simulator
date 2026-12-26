@@ -3,6 +3,7 @@
 An unofficial shot simulator and mechanics write-up for *Normal Golf Game*. It is one self-contained web page, `index.html`, that works on a computer or a phone and needs no server.
 
 - Top-down map of all 9 holes with the game's terrain, surfaces, trees and water
+- Swing it yourself, with the game's own face and path drift, on keyboard or touch
 - Live flight path as you change aim, club, power, face angle, spin, launch angle, contact, lie and wind
 - "Find my best shot" for any lie, and a table of what each mishit would do
 - Full round with stroke tracking
@@ -21,6 +22,7 @@ Edit the files in `src/`, then run `node build.js`. It joins `src/` and `data/` 
 | `src/sim.js` | Course, ball physics and swing drift |
 | `src/real.js` | Real golf ball model used for the wind comparison |
 | `src/panels.js` | The swing panels |
+| `src/play.js` | The playable swing: drift, power and contact timing |
 | `src/app.js` | Map, controls, round tracking |
 | `src/doc.js` | Charts and the drift trainer |
 | `src/template.html` | Page layout, styles and the write-up |
