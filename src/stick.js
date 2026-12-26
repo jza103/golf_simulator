@@ -10,6 +10,7 @@ const PUSH = 3, REACH = [.5, 1.7], BALL_X = 4.461, BALL_R = .0891, GROUND = -3.9
 const near = (a, b, p) => { const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy))); return Math.hypot(a[0] + dx * t - p[0], a[1] + dy * t - p[1]) < BALL_R; };
 const wrap = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
 
+const kneeFor = (club, v) => Math.max(-.3 - HC[club][5], Math.min(.3 - HC[club][5], v));
 class Body {
   constructor(club, o) {
     o = o || {}; const r = o.rng || Math.random, h = HC[club], f = r() * 2 * Math.PI, d = club === 'Putter' ? [4.12, -2.25] : [3.32, -1.85];
@@ -17,8 +18,8 @@ class Body {
     this.p = [d[0] + Math.cos(f) * .04, d[1] + Math.sin(f) * .04]; this.v = [0, 0]; this.rv = 0; this.wait = WAIT; this.can = true; this.t = 0; this.sp = []; this.P = 0; this.last = null; this.over = false; this.stand(o.stance || 0, o.knee || 0); this.wait = WAIT;
     this.th = Math.atan2(this.cen[1] - this.p[1], this.cen[0] - this.p[0]) - 90 * D;
   }
-  /* golfer forward or back (-1 to 1) and up or down (-0.3 to 0.3) */
-  stand(stance, knee) { const x = 4.446 + stance * .8; if (this.cen && Math.abs(x - this.cen[0]) > .001) this.wait = WAIT; this.cen = [x, -1.222 + this.h[5] + knee]; }
+  /* golfer forward or back (-1 to 1) and up or down. The game's limit is 0.3 either way from level, and driver and hybrid already start above level */
+  stand(stance, knee) { knee = kneeFor(this.club, knee); const x = 4.446 + stance * .8; if (this.cen && Math.abs(x - this.cen[0]) > .001) this.wait = WAIT; this.cen = [x, -1.222 + this.h[5] + knee]; }
   at(l, th, p) { const r = rot(l[0], l[1], th); return [p[0] + r[0], p[1] + r[1]]; }
   /* one physics step. x, y: the stick after its dead zone. Returns a hit, a miss or null */
   step(x, y) {
@@ -54,8 +55,10 @@ const axis = v => Math.sign(v) * dz(Math.abs(v));
 const HOLD = { Driver: [45, 67, 83, 99], Hybrid: [47, 70, 87, 99], Iron: [44, 63, 80, 94], Wedge: [48, 67, 83, 95] };
 function holdAt(club, pw) { const t = HOLD[club]; if (!t || pw < t[0] - 6) return null; if (pw <= t[0]) return 210; for (let i = 0; i < 3; i++) if (pw <= t[i + 1]) return 210 - 30 * (i + (pw - t[i]) / (t[i + 1] - t[i])); return 120; }
 /* seconds from there to 3:30 that made the most clean hits, held at 8, 9, 10 and 11 o'clock */
-const SWEEP = { Driver: [.05, .25, .3, .4], Hybrid: [.1, .3, .4, .45], Iron: [.05, .3, .45, .5], Wedge: [.05, .3, .5, .6], Putter: [.1, .5, .75, .75] };
-function sweepFor(club, deg) { const q = Math.max(0, Math.min(3, (210 - deg) / 30)), i = Math.min(2, Math.floor(q)), t = SWEEP[club]; return t[i] + (t[i + 1] - t[i]) * (q - i); }
+const SWEEP = { Driver: [.05, .25, .35, .4], Hybrid: [.1, .3, .4, .45], Iron: [.05, .3, .45, .5], Wedge: [.05, .3, .5, .6], Putter: [.1, .5, .75, .75] };
+/* the same with the golfer raised all the way, which needs a slower sweep. Heights in between, and below level, follow the line through the two */
+const RAISED = { Driver: [.15, .275, .375, .425], Hybrid: [.275, .4, .475, .55], Iron: [.35, .5, .575, .65], Wedge: [.425, .6, .675, .775], Putter: [.725, .875, .85, .85] };
+function sweepFor(club, deg, knee) { const q = Math.max(0, Math.min(3, (210 - deg) / 30)), i = Math.min(2, Math.floor(q)), at = t => t[i] + (t[i + 1] - t[i]) * (q - i), n = at(SWEEP[club]), k = knee ? kneeFor(club, knee) / kneeFor(club, 1) : 0; return Math.max(.05, n + (at(RAISED[club]) - n) * k); }
 const clock = deg => { const m = Math.round((((90 - deg) / 30 % 12) + 12) % 12 * 12) * 5 % 720; return (Math.floor(m / 60) || 12) + ':' + String(m % 60).padStart(2, '0'); };
 /* read a swing back from the stick: tr = [[seconds, x, y], ...] up to impact */
 function review(tr) {
@@ -65,5 +68,5 @@ function review(tr) {
   if (top < 0) return { end, push: mag(n) }; let k = top; while (k < n && !(tr[k][1] > 0 && mag(k) > .5 && gap(ang(k), end) < 15)) k++;
   return { back: ang(top), end, sweep: tr[k][0] - tr[top][0], push: mag(n) };
 }
-const api = { Body, HC, loc, round, axis, holdAt, sweepFor, clock, review, DT, HOLD }; root.Stick = api; if (typeof module !== 'undefined') module.exports = api;
+const api = { Body, HC, loc, round, axis, holdAt, sweepFor, kneeFor, clock, review, DT, HOLD }; root.Stick = api; if (typeof module !== 'undefined') module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

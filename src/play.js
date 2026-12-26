@@ -48,7 +48,7 @@ function poll(dt) {
   if (Math.abs(mv[1]) < .1) latch = false; if (now[2] && !latch && Math.abs(mv[1]) > .3) { latch = true; A.club(mv[1] > 0 ? -1 : 1); if (on) { const c = S.CLUBS[st().club]; d.c = c; d.a = Math.max(-c.angMax, Math.min(c.angMax, d.a)); d.p = Math.max(-c.spinMax, Math.min(c.spinMax, d.p)); zones(); newBody(); } }
   if (!on) return;
   if (r3) { practice = !practice; flash = 0; con = ''; }
-  if (now[3]) { const s = st(), top = s.club === 'Putter' ? .5 : 1, go = .6 * dt; if (Math.abs(mv[0]) > .3) s.stance = Math.max(-top, Math.min(top, s.stance + Math.sign(mv[0]) * go / .8)); if (Math.abs(mv[1]) > .3) knee = Math.max(-.3, Math.min(.3, knee + Math.sign(mv[1]) * go)); if (l3) s.stance = knee = 0; body.stand(s.stance, knee); }
+  if (now[3]) { const s = st(), top = s.club === 'Putter' ? .5 : 1, go = .6 * dt; if (Math.abs(mv[0]) > .3) s.stance = Math.max(-top, Math.min(top, s.stance + Math.sign(mv[0]) * go / .8)); if (Math.abs(mv[1]) > .3) knee = K.kneeFor(s.club, knee + Math.sign(mv[1]) * go); if (l3) s.stance = knee = 0; body.stand(s.stance, knee); }
 }
 /* one frame of the stick swing */
 function swingStep(dt, now) {
@@ -63,7 +63,7 @@ function touched(h, now) {
 function coach(type, club) {
   const r = rev, low = type === 'Ground' || type === 'Fat', high = /Thin|Topped|Miss/.test(type), back = r && r.back !== undefined ? (r.back + 360) % 360 : undefined; let t = '';
   if (!r) { $('pcA').textContent = ''; $('pcB').textContent = low ? 'The club dropped too low.' : ''; return; }
-  const want = K.sweepFor(club, back === undefined ? 180 : back), w = want.toFixed(2) + ' s'; $('pcA').textContent = back === undefined ? 'No backswing, finish ' + K.clock(r.end) : K.clock(back) + ' to ' + K.clock(r.end) + ' in ' + r.sweep.toFixed(2) + ' s';
+  const want = K.sweepFor(club, back === undefined ? 180 : back, knee), w = want.toFixed(2) + ' s'; $('pcA').textContent = back === undefined ? 'No backswing, finish ' + K.clock(r.end) : K.clock(back) + ' to ' + K.clock(r.end) + ' in ' + r.sweep.toFixed(2) + ' s';
   if (r.push < .95 && (low || high)) t = 'Push all the way to the rim as you swing through.';
   else if (low) t = 'Too low. ' + (r.sweep > want + .07 ? 'The sweep was slow: aim for about ' + w + '.' : r.end < -20 ? 'Finish higher, nearer 3:30.' : 'Sweep a little quicker.');
   else if (high) t = 'Too high. ' + (r.end > -10 ? 'Finish lower, nearer 3:30.' : back !== undefined && r.sweep < want - .07 ? 'The sweep was rushed: aim for about ' + w + '.' : 'Dip lower through the bottom.');
@@ -75,7 +75,7 @@ function dial(now) {
     V.goal = el('circle', { r: 6, fill: 'none', stroke: '#fff', 'stroke-width': 2.5 }, v); V.line = el('path', { fill: 'none', stroke: '#ffc200', 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, v); V.dot = el('circle', { r: 5, fill: '#fff' }, v); }
   const s = st(), h = K.holdAt(s.club, s.pow), pts = q => q.map((p, i) => (i ? 'L' : 'M') + (p[1] * RIM).toFixed(1) + ' ' + (-p[2] * RIM).toFixed(1)).join(''), moving = phase !== 'done' && Math.hypot(stick[0], stick[1]) > .05; V.goal.style.display = h === null ? 'none' : ''; if (h !== null) { const p = pol(h, RIM); V.goal.setAttribute('cx', p[0]); V.goal.setAttribute('cy', p[1]); }
   V.line.setAttribute('d', pts(moving ? trace.filter(p => now / 1000 - p[0] < 1.2) : shown)); V.line.setAttribute('opacity', moving ? 1 : .6); V.dot.setAttribute('cx', stick[0] * RIM); V.dot.setAttribute('cy', -stick[1] * RIM);
-  if (!rev) { $('pcA').textContent = h === null ? 'Short tap, then through' : 'Hold back at ' + K.clock(h) + ' for ' + s.pow.toFixed(0) + '%'; $('pcB').textContent = h === null ? 'About 0.2 s toward 8:00, then to 3:30.' : 'Then sweep under to 3:30 in about ' + K.sweepFor(s.club, h).toFixed(2) + ' s.'; }
+  if (!rev) { $('pcA').textContent = h === null ? 'Short tap, then through' : 'Hold back at ' + K.clock(h) + ' for ' + s.pow.toFixed(0) + '%'; $('pcB').textContent = h === null ? 'About 0.2 s toward 8:00, then to 3:30.' : 'Then sweep under to 3:30 in about ' + K.sweepFor(s.club, h, knee).toFixed(2) + ' s.'; }
 }
 function bodyPose() { const f = Math.min(1, bAcc / K.DT), q = prv && phase !== 'done' ? prv : body, p = [0, 1].map(k => q.p[k] + (body.p[k] - q.p[k]) * f); return { p, th: q.th + (body.th - q.th) * f, cen: body.cen, stick, push: Math.hypot(stick[0], stick[1]), trail: head, pow: body.P / S.CLUBS[st().club].max }; }
 function watch() { if (watching || !pads().length) return; watching = true; if (!st().swung) $('swLast').textContent = 'Controller ready: press A (or Cross) to step up.'; let t = performance.now(); const go = n => { if (!pads().length) { watching = false; if (!on) poll(0); return; } if (!on) poll(Math.min(.05, (n - t) / 1000)); t = n; requestAnimationFrame(go); }; requestAnimationFrame(go); }
