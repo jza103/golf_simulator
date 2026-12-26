@@ -75,6 +75,8 @@ input[type=number],select{font-size:16px}.aim>div button{min-height:40px;min-wid
 .mobile #simTab{padding-bottom:calc(74px + env(safe-area-inset-bottom))}.mobile .moff{display:none!important}
 .mobile #mnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:9;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:5px 5px calc(5px + env(safe-area-inset-bottom));gap:4px}.mobile #mnav button{min-height:46px;border:0;background:none;padding:2px;font-size:13px;font-weight:600;white-space:nowrap}.mobile #mnav button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
 .mobile .side>.card{margin:8px 0 0}.mobile #resCard{margin:0}.mobile .game{padding:10px}.mobile .stp{grid-template-columns:46px 1fr 46px}.mobile .stp button{display:block;min-height:44px;font-size:22px;line-height:1;padding:0}.mobile .aim>div{grid-template-columns:42px 42px 1fr 42px 42px}.mobile .aim input[type=number]{position:absolute;right:0;top:0;height:36px}.mobile .aim{position:relative;grid-template-columns:auto 1fr;padding-top:0}.mobile .aim #btnAimPin{justify-self:end;margin-right:78px;height:36px;padding:0 10px}.mobile .aim #aimTxt{display:block}.mobile .how{display:none}.mobile .mapbtn button{min-height:40px;min-width:42px;opacity:.9}.mobile .gin{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px}.mobile .gin label{grid-template-columns:auto minmax(0,1fr) 60px;font-size:13px}.mobile .gin input{width:60px}}
+/* controller: the timing strip and touch buttons give way to a picture of the stick */
+#padBox{display:none;gap:12px;align-items:center;margin:2px 0 10px}#padBox svg{width:122px;height:114px;flex:none}#padBox div{min-width:0;font-size:13px;line-height:1.4}#pcA{display:block;color:#fff;font-variant-numeric:tabular-nums;height:1.4em;white-space:nowrap;overflow:hidden}#pcB{margin:2px 0 6px;height:2.8em;overflow:hidden}.pkeys{margin:0;color:#b5c0b1;font-size:12px}.padmode #padBox{display:flex}.padmode #mCon,.padmode .mlab,.padmode .pad{display:none!important}#swHelp .hPad{display:none}.padmode #swHelp .hPad{display:block}.padmode #swHelp .hStd{display:none}
 /* phone held sideways: map on the left, controls on the right */
 @media (max-width:980px) and (orientation:landscape) and (max-height:520px){
 #simTab{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,46%);gap:10px}.mapcol{display:block;position:sticky;top:6px}.side{display:block}.mapbox{position:relative;height:calc(100vh - 64px);height:calc(100svh - 64px);border-radius:8px}.mapcol>.bar label,#profile,#profTip{display:none}.mapcol>.bar{flex-wrap:nowrap}.mapcol>.bar select{min-width:0;flex:1}#resCard{top:0;border-radius:8px}.mobile header{padding:3px 12px}.mobile #mnav{left:auto;width:46%;min-width:330px}.mobile #mnav button{min-height:38px}}
@@ -87,7 +89,7 @@ input[type=number],select{font-size:16px}.aim>div button{min-height:40px;min-wid
 @media (max-width:980px){.swinging body{overflow:hidden}.swinging header,.swinging .mapcol>.bar,.swinging #resCard,.swinging #profile,.swinging #profTip,.swinging #mnav,.swinging .side>.card:not(.game){display:none!important}
 .swinging #simTab{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))!important;gap:6px}
 .swinging .mapcol,.swinging .side{display:contents}.swinging .mapbox{position:relative;order:1;flex:1 1 0;height:auto;min-height:110px;border-radius:8px}.swinging .side>.game{order:2;flex:none;margin:0;padding:8px 10px;touch-action:none}.swinging .gp{margin-bottom:6px;justify-content:center}.swinging .gp svg{height:min(50vh - 172px,54vw);height:min(50svh - 172px,54vw)}.swinging .mapbtn{display:none}.swinging .mtr{height:16px}}
-@media (max-width:980px) and (orientation:landscape) and (max-height:520px){.swinging #simTab{flex-direction:row}.swinging .mapbox{height:auto}.swinging .side>.game{width:66%;max-width:520px;display:grid!important;grid-template-columns:118px minmax(0,1fr);gap:0 10px;align-items:center;padding:6px 8px}.swinging .gp{grid-template-columns:1fr;margin:0}.swinging .gp svg{height:calc(50vh - 18px);height:calc(50svh - 18px)}.swinging .mtr{height:12px;margin-bottom:7px}.swinging .pad button{min-height:40px}.swinging .pad{margin:2px 0 6px;gap:8px}.swinging #swingBox .one{margin-bottom:2px}.swinging .mlab{margin-bottom:3px}.swinging .nums{font-size:12px;gap:3px}.swopt{gap:4px;font-size:12px}.swopt select{font-size:13px;padding:5px 2px}.swopt button{padding:6px 7px}#btnHow{min-width:32px}}
+@media (max-width:980px) and (orientation:landscape) and (max-height:520px){.swinging #simTab{flex-direction:row}.swinging .mapbox{height:auto}.swinging .side>.game{width:66%;max-width:520px;display:grid!important;grid-template-columns:118px minmax(0,1fr);gap:0 10px;align-items:center;padding:6px 8px}.swinging .gp{grid-template-columns:1fr;margin:0}.swinging .gp svg{height:calc(50vh - 18px);height:calc(50svh - 18px)}.swinging .mtr{height:12px;margin-bottom:7px}.swinging .pad button{min-height:40px}.swinging .pad{margin:2px 0 6px;gap:8px}.swinging #swingBox .one{margin-bottom:2px}.swinging .mlab{margin-bottom:3px}.swinging .nums{font-size:12px;gap:3px}.swopt{gap:4px;font-size:12px}.swopt select{font-size:13px;padding:5px 2px}.swopt button{padding:6px 7px}#btnHow{min-width:32px}#padBox{gap:8px;margin-bottom:6px}#padBox div{font-size:12px}#pcB{height:4.2em}.pkeys{display:none}}
 </style>
 </head>
 <body>
@@ -125,9 +127,10 @@ input[type=number],select{font-size:16px}.aim>div button{min-height:40px;min-wid
       <div class="mtr" id="mPow"><i class="tgt"></i><i></i></div>
       <div class="mlab"><span>early: fat, ground</span><span>Contact</span><span>late: thin, topped</span></div>
       <div class="mtr" id="mCon"><u></u><i hidden></i></div>
+      <div id="padBox"><svg id="stickView" viewBox="-64 -60 128 120" role="img" aria-label="Right stick path of the last swing"></svg><div><b id="pcA"></b><p id="pcB"></p><p class="pkeys">Left stick: face. Triggers: path. Bumpers: aim. X or Y + left stick: club or stance. Click right stick: practice.</p></div></div>
       <div class="pad"><div class="steer"><button class="l" data-hold="a" aria-label="Turn the face left">◀ Face</button><button class="r" data-hold="d" aria-label="Turn the face right">Face ▶</button><button class="l" data-hold="q" aria-label="Move the path left">◀ Path</button><button class="r" data-hold="e" aria-label="Move the path right">Path ▶</button></div><button id="btnSw">Hold to swing</button></div>
       <div class="swopt"><select id="diff" aria-label="Difficulty"><option value="0">Easy</option><option value="1">Normal</option><option value="2">Hard</option></select><label><input type="checkbox" id="oLive"> Live path</label><button id="btnHow" aria-label="How to swing">?</button><button id="btnOff">Step away</button></div>
-      <div id="swHelp" hidden role="dialog" aria-label="How to swing"><b>How to swing</b><ol><li><b>Steer.</b> The club face drifts on its own. <span class="tch">With your left thumb, hold a Face or Path button, or an arrow in the picture.</span><span class="kbd">Hold A or D for the face, Q or E for the path.</span></li><li><b>Power.</b> <span class="tch">With your right thumb, hold the big button.</span><span class="kbd">Hold Space.</span> Let go when the marker reaches the white triangle.</li><li><b>Contact.</b> <span class="tch">Tap it again</span><span class="kbd">Press Space again</span> as the lower marker crosses the line.</li></ol><button id="btnGot" class="primary">Got it</button></div>
+      <div id="swHelp" hidden role="dialog" aria-label="How to swing"><b>How to swing</b><ol class="hStd"><li><b>Steer.</b> The club face drifts on its own. <span class="tch">With your left thumb, hold a Face or Path button, or an arrow in the picture.</span><span class="kbd">Hold A or D for the face, Q or E for the path.</span></li><li><b>Power.</b> <span class="tch">With your right thumb, hold the big button.</span><span class="kbd">Hold Space.</span> Let go when the marker reaches the white triangle.</li><li><b>Contact.</b> <span class="tch">Tap it again</span><span class="kbd">Press Space again</span> as the lower marker crosses the line.</li></ol><div class="hPad"><ol><li><b>Back.</b> Push the right stick left, all the way, and hold it until the golfer stops moving. Higher up the clock is more power: 8:00 is about half, 9:00 two thirds, 11:00 full.</li><li><b>Steer.</b> While you hold, square the face with the left stick. The triggers move the path.</li><li><b>Through.</b> Sweep the stick quickly under and across to 3:30, still at full tilt. Too slow and the club digs into the ground.</li></ol><p style="margin:0 0 10px">Bumpers aim. X (Square) or Y (Triangle) with the left stick changes club or stance. Click the right stick for practice swings. B (Circle) takes the last shot back. A (Cross) steps away.</p></div><button id="btnGot" class="primary">Got it</button></div>
     </div>
     <div class="gin plan" data-m="swing"><label>Face angle <i id="oneSide"></i><input type="number" id="angleN" step=".5"></label><label>Spin <i id="curve"></i><input type="number" id="spinN" step=".1"></label><label>Launch angle <i>°</i><input type="number" id="loftN" min="-10" max="75" step=".5"></label><label>Stance <i>+ fwd</i><input type="number" id="stanceN" min="-1" max="1" step=".05"></label><div class="bsp"><span>Backspin <i>display only</i></span><b id="bspin"></b></div></div>
     <div class="pw plan" data-m="shot"><label for="pow">Power <i id="powRaw"></i></label><span><input type="number" id="powN" min="1" max="100" step="1" aria-label="Power percent"> %</span><div class="stp"><button data-pow="-1" aria-label="Less power">−</button><input type="range" id="pow" min="1" max="100" step=".5"><button data-pow="1" aria-label="More power">+</button></div></div>
@@ -213,6 +216,18 @@ face angle += face speed × 100 × dt      path offset += path speed × dt</pre>
 <ul><li><b>The same:</b> the drift, how strongly the keys turn the face and path, their limits for each club, the three difficulty settings, and everything after impact.</li><li><b>Simplified:</b> power and contact. In the game both come from how you move the mouse. Here they come from timing, using timing windows made up for this page. The downswing takes 0.52 to 0.70 seconds, close to the game's.</li><li><b>Not modelled:</b> small changes in launch angle from one swing to the next. You always get the angle you set.</li><li><b>Extra help:</b> the live path on the map. The game does not show one, so turn it off for a truer test.</li></ul>
 <div class="scroll"><table><tr><th>Press within</th><th>Easy</th><th>Normal</th><th>Hard</th></tr><tr><th>Perfect</th><td>±32 ms</td><td>±20 ms</td><td>±16 ms</td></tr><tr><th>Good</th><td>±90 ms</td><td>±56 ms</td><td>±44 ms</td></tr><tr><th>Fat or Thin</th><td>±160 ms</td><td>±110 ms</td><td>±90 ms</td></tr></table></div>
 <p>Easy has no drift. Hard ties the spin to the face and hides the power marker, the shape line and the live path, so you judge power from the golfer. As in the game, a Fat or Thin putt counts as Good.</p>
+
+<h2>Swinging with a controller</h2>
+<p>Plug in a controller, press a button, then press A (Cross) to step up. This mode uses the game's real swing instead of the timing meter: the stick pushes the hands, the club follows, and power, contact and launch angle come from where the club head is when it meets the ball. The buttons match the game's defaults.</p>
+<div class="scroll"><table><tr><th>Control</th><th>What it does</th></tr><tr><th>Right stick</th><td>Swings the club</td></tr><tr><th>Left stick, sideways</th><td>Turns the face. A gentle push turns it slowly.</td></tr><tr><th>Triggers</th><td>Move the path</td></tr><tr><th>Bumpers</th><td>Aim</td></tr><tr><th>X (Square) + left stick</th><td>Change club</td></tr><tr><th>Y (Triangle) + left stick</th><td>Move the golfer forward, back, up or down. Click the left stick to reset.</td></tr><tr><th>Click right stick</th><td>Practice swings on or off</td></tr><tr><th>B (Circle)</th><td>Take the last shot back</td></tr></table></div>
+<h3>How the stick moves the club</h3>
+<ul><li>A mouse tells the hands where to be. The stick pushes them from wherever they are, and when you let go they coast to a stop.</li><li>The hands can sit between 0.5 and 1.7 units from the golfer's centre. Clean contact needs them near 1.0 to 1.1 as the club meets the ball.</li><li>Hold the stick at full tilt and the hands settle at full reach, 1.7, in that direction. That gives the same start every time.</li><li>A quick sweep pulls the hands in across the body, because they cut the corner while they catch up with the stick. A slow sweep keeps the arms long and the club hits the ground.</li><li>The game applies its stick dead zone twice. Tilt below about 23% does nothing and anything above about 87% is full.</li></ul>
+<h3>A swing you can repeat</h3>
+<ol><li>Tilt the right stick fully left and hold it about a second, until the golfer stops moving.</li><li>Square the face while you hold.</li><li>Sweep quickly under and across to about 3:30 on a clock face, still at full tilt.</li></ol>
+<div class="scroll"><table><tr><th>Hold at</th><th>Driver</th><th>Hybrid</th><th>Iron</th><th>Wedge</th></tr><tr><th>8:00</th><td>45%, flick</td><td>47%, flick</td><td>44%, flick</td><td>48%, flick</td></tr><tr><th>9:00</th><td>67%, 0.25 s</td><td>70%, 0.30 s</td><td>63%, 0.30 s</td><td>67%, 0.30 s</td></tr><tr><th>10:00</th><td>83%, 0.30 s</td><td>87%, 0.40 s</td><td>80%, 0.45 s</td><td>83%, 0.50 s</td></tr><tr><th>11:00</th><td>99%, 0.40 s</td><td>99%, 0.45 s</td><td>94%, 0.50 s</td><td>95%, 0.60 s</td></tr></table></div>
+<p>Each cell is the power you get, then how long the sweep should take. From 9:00, a sweep of half a second hits the ground nearly every time.</p>
+<p>Contact gets harder as power goes up. In simulated iron swings with a little thumb wobble, about 8 in 10 were clean from 8:00, 7 in 10 from 9:00, 5 in 10 from 10:00 and 4 in 10 from 11:00. For putts, a tap of about 0.2 seconds toward 8:00 and then through gives roughly 40% power.</p>
+<p>The page only listens to the controller while it is the active window, so it will not swing while you play the real game. These swings follow the game's code but have not been compared with a controller in the game itself.</p>
 
 <h2>From impact to flight</h2>
 <pre>P = power × 300 × lie multiplier
@@ -640,6 +655,76 @@ function flight(s, head, cross) {
 const api = { flight, SHOTS, CD, CL }; if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Real = api;
 })(typeof self !== 'undefined' ? self : this);
 </script>
+<script>/* The controller swing. The right stick pushes the hands, the club follows, and contact, power and launch angle come from where the club head really is.
+   Port of ClubSwing.cs (Update, FixedUpdate, UpdatePower, DetectShot), 50 steps a second, in the panel's own units. */
+(function (root) {
+'use strict';
+const S = root.Sim || (typeof require === 'function' ? require('./sim.js') : null), D = Math.PI / 180, DT = .02;
+const rot = (x, y, a) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)], loc = p => rot(p[0] - 4.32, p[1] + 1.85, 34.38 * D);
+/* club-face centre, top edge and bottom edge from the scene, loft when upright, height that counts as digging in, how much higher the golfer stands */
+const HC = { Driver: [[3.3236, -3.3321], [3.3841, -3.1917], [3.2992, -3.391], 20, -4.1099, .2], Hybrid: [[3.3832, -3.3126], [3.4081, -3.1845], [3.3703, -3.4], 24.37, -4.2018, .125], Iron: [[3.3476, -3.2105], [3.3573, -3.0405], [3.3609, -3.388], 36.56, -4.2018, 0], Wedge: [[3.3792, -3.1643], [3.2766, -2.9937], [3.3967, -3.3915], 49, -4.2018, 0], Putter: [[3.3917, -3.2205], [3.4805, -3.1283], [3.3737, -3.2844], 3, -4.1099, 0] };
+const PUSH = 3, REACH = [.5, 1.7], BALL_X = 4.461, BALL_R = .0891, GROUND = -3.9994, WAIT = .5;
+const near = (a, b, p) => { const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy))); return Math.hypot(a[0] + dx * t - p[0], a[1] + dy * t - p[1]) < BALL_R; };
+const wrap = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
+
+class Body {
+  constructor(club, o) {
+    o = o || {}; const r = o.rng || Math.random, h = HC[club], f = r() * 2 * Math.PI, d = club === 'Putter' ? [4.12, -2.25] : [3.32, -1.85];
+    this.club = club; this.c = S.CLUBS[club]; this.h = h; this.pts = [loc(h[0]), loc(h[1]), loc(h[2])]; this.lie = o.lie || 0; this.ball = [BALL_X, o.tee ? -3.837 : -3.927];
+    this.p = [d[0] + Math.cos(f) * .04, d[1] + Math.sin(f) * .04]; this.v = [0, 0]; this.rv = 0; this.wait = WAIT; this.can = true; this.t = 0; this.sp = []; this.P = 0; this.last = null; this.over = false; this.stand(o.stance || 0, o.knee || 0); this.wait = WAIT;
+    this.th = Math.atan2(this.cen[1] - this.p[1], this.cen[0] - this.p[0]) - 90 * D;
+  }
+  /* golfer forward or back (-1 to 1) and up or down (-0.3 to 0.3) */
+  stand(stance, knee) { const x = 4.446 + stance * .8; if (this.cen && Math.abs(x - this.cen[0]) > .001) this.wait = WAIT; this.cen = [x, -1.222 + this.h[5] + knee]; }
+  at(l, th, p) { const r = rot(l[0], l[1], th); return [p[0] + r[0], p[1] + r[1]]; }
+  /* one physics step. x, y: the stick after its dead zone. Returns a hit, a miss or null */
+  step(x, y) {
+    const c = this.c, p = this.p, v = this.v, cen = this.cen; this.t += DT; this.wait -= DT;
+    const mv = [p[0] + x * PUSH - cen[0], p[1] + y * PUSH - cen[1]], mm = Math.hypot(mv[0], mv[1]) || 1, cl = Math.max(REACH[0], Math.min(REACH[1], mm)) / mm;
+    for (const k of [0, 1]) v[k] += (cen[k] + mv[k] * cl - p[k]) * c.accel * DT;
+    const m = Math.hypot(v[0], v[1]), mx = c.vmax * DT; if (m > mx) { v[0] *= mx / m; v[1] *= mx / m; } v[0] *= 1 - c.fric * DT; v[1] *= 1 - c.fric * DT;
+    const drag = this.lie && this.at(this.pts[2], this.th, p)[1] < (this.lie === 1 ? -3.9449 : -3.5879) && v[0] > 0; if (drag) for (const k of [0, 1]) v[k] *= 1 - c.fric * DT * (this.lie === 1 ? 3 : 2);
+    p[0] += v[0]; p[1] += v[1];
+    const d = wrap(Math.atan2(cen[1] - p[1], cen[0] - p[0]) - 90 * D - this.th), th0 = this.th; this.rv = Math.min(20, (this.rv + Math.abs(d) / D * 10 * DT) * Math.exp(-5 * DT)); if (drag) this.rv *= Math.exp(-5 * DT); this.th += d * Math.min(1, this.rv * DT);
+    const q = this.pts.map(l => this.at(l, this.th, p)), last = this.last; this.last = q; if (!last) return null;
+    this.sp.push([this.t, Math.hypot(q[0][0] - last[0][0], q[0][1] - last[0][1]) / DT]); while (this.t - this.sp[0][0] > c.sample) this.sp.shift();
+    this.P = Math.min(c.max, this.sp.reduce((a, s) => a + s[1], 0) / this.sp.length * c.powerMult);
+    return this.touch(q, last, th0);
+  }
+  touch(q, last, th0) {
+    const b = this.ball, h = this.h; if (this.wait > 0 || q[0][0] < last[0][0]) { if (q[0][0] < b[0] - .3) this.over = false; return null; }
+    if (q[1][1] < GROUND && Math.abs(q[0][0] - b[0]) < .25) { const was = this.can; this.can = false; this.over = true; return was ? { type: 'Ground', P: this.P, loft: h[3] + this.th / D } : null; } this.can = true;
+    for (let k = 1; k <= 40; k++) {
+      const f = k / 40, ip = i => [last[i][0] + (q[i][0] - last[i][0]) * f, last[i][1] + (q[i][1] - last[i][1]) * f], T = ip(1), B = ip(2); if (!near(T, B, b)) continue;
+      let ty = 'Good'; if (B[1] > b[1]) ty = (B[1] - b[1]) / .09 > .5 ? 'Topped' : 'Thin'; else if (B[1] < h[4] || T[1] <= b[1]) ty = 'Fat'; else if (!this.lie && Math.abs(Math.hypot(b[0] - B[0], b[1] - B[1]) - Math.hypot(b[0] - T[0], b[1] - T[1])) < .05) ty = 'Perfect';
+      if (this.club === 'Putter' && (ty === 'Fat' || ty === 'Thin')) ty = 'Good'; this.over = true; this.wait = WAIT; return { type: ty, P: this.P, loft: h[3] + (th0 + (this.th - th0) * f) / D };
+    }
+    if (!this.over && q[0][0] > b[0] + .3 && last[0][0] <= b[0] + .3) { this.over = true; return { type: 'Miss', P: this.P, loft: 0 }; }
+    return null;
+  }
+}
+/* the game's stick: a round dead zone applied twice, so nothing below about 23% tilt and full from about 87% */
+const dz = m => m <= .125 ? 0 : m >= .925 ? 1 : (m - .125) / .8;
+const round = (x, y, n) => { const m = Math.hypot(x, y); if (m < 1e-6) return [0, 0]; let r = m; for (let i = 0; i < n; i++) r = dz(r); return [x / m * r, y / m * r]; };
+const axis = v => Math.sign(v) * dz(Math.abs(v));
+/* where to hold the stick back for a given power: power % when held at 8, 9, 10 and 11 o'clock */
+const HOLD = { Driver: [45, 67, 83, 99], Hybrid: [47, 70, 87, 99], Iron: [44, 63, 80, 94], Wedge: [48, 67, 83, 95] };
+function holdAt(club, pw) { const t = HOLD[club]; if (!t || pw < t[0] - 6) return null; if (pw <= t[0]) return 210; for (let i = 0; i < 3; i++) if (pw <= t[i + 1]) return 210 - 30 * (i + (pw - t[i]) / (t[i + 1] - t[i])); return 120; }
+/* seconds from there to 3:30 that made the most clean hits, held at 8, 9, 10 and 11 o'clock */
+const SWEEP = { Driver: [.05, .25, .3, .4], Hybrid: [.1, .3, .4, .45], Iron: [.05, .3, .45, .5], Wedge: [.05, .3, .5, .6], Putter: [.1, .5, .75, .75] };
+function sweepFor(club, deg) { const q = Math.max(0, Math.min(3, (210 - deg) / 30)), i = Math.min(2, Math.floor(q)), t = SWEEP[club]; return t[i] + (t[i + 1] - t[i]) * (q - i); }
+const clock = deg => { const m = Math.round((((90 - deg) / 30 % 12) + 12) % 12 * 12) * 5 % 720; return (Math.floor(m / 60) || 12) + ':' + String(m % 60).padStart(2, '0'); };
+/* read a swing back from the stick: tr = [[seconds, x, y], ...] up to impact */
+function review(tr) {
+  const n = tr.length - 1; if (n < 3) return null; const mag = i => Math.hypot(tr[i][1], tr[i][2]), ang = i => Math.atan2(tr[i][2], tr[i][1]) / D, gap = (a, b) => Math.abs(wrap((a - b) * D) / D);
+  if (mag(n) < .2) return null; const end = ang(n); let i = n, top = -1;
+  for (; i > 0; i--) { if (tr[i][1] > -.25 || mag(i) < .4) continue; let j = i; while (j > 0 && tr[i][0] - tr[j][0] < .05) j--; if (mag(j) > .4 && gap(ang(i), ang(j)) < 5) { top = i; break; } }
+  if (top < 0) return { end, push: mag(n) }; let k = top; while (k < n && !(tr[k][1] > 0 && mag(k) > .5 && gap(ang(k), end) < 15)) k++;
+  return { back: ang(top), end, sweep: tr[k][0] - tr[top][0], push: mag(n) };
+}
+const api = { Body, HC, loc, round, axis, holdAt, sweepFor, clock, review, DT, HOLD }; root.Stick = api; if (typeof module !== 'undefined') module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
 <script>/* The game's two swing panels, redrawn as controls. Geometry, colour stops and the shot-line formula are the game's own (Spin.cs, ClubSwing.cs). */
 (function () {
 'use strict';
@@ -669,15 +754,14 @@ function build() {
     mk('path', { d, fill: f }, b); const t = mk('text', { y: 21, 'text-anchor': 'middle', fill: '#cfd8c8', 'font-size': 10 }, b); t.textContent = k; }
   T.shape = mk('text', { x: BX, y: 16, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 800, 'letter-spacing': 1 }, top);
   // side view: 58 px per panel unit, flipped so panel y goes up
-  V.ground = mk('rect', { x: 0, width: 210, height: 40 }, side); V.gt = mk('text', { x: 6, y: 236, fill: '#fff', 'font-size': 10, opacity: .75 }, side);
+  V.ground = mk('rect', { x: -400, width: 1000, height: 300 }, side); V.trail = mk('path', { fill: 'none', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: .55 }, side); V.gt = mk('text', { x: 6, y: 236, fill: '#fff', 'font-size': 10, opacity: .75 }, side);
   V.man = mk('g', { style: 'cursor:ew-resize' }, side); mk('rect', { x: -30, y: -70, width: 60, height: 185, fill: 'transparent' }, V.man); mk('circle', { cy: -39, r: 9.5, fill: '#6f7a6d' }, V.man); mk('path', { d: 'M-21-14Q-21-27-9-27H9Q21-27 21-14V42Q21 48 15 48V108Q15 114 8.500 114Q2 114 2 108V56H-2V108Q-2 114-8.500 114Q-15 114-15 108V48Q-21 48-21 42Z', fill: '#6f7a6d' }, V.man);
   V.arm = mk('path', { fill: 'none', stroke: '#bcbcbc', 'stroke-width': 11, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: .9 }, side);
   V.club = mk('g', {}, side); V.shaft = mk('path', { stroke: '#e8e8e8', 'stroke-width': .045, 'stroke-linecap': 'round' }, V.club); V.head = mk('path', { fill: '#fff' }, V.club); V.face = mk('path', { stroke: '#ff0000', 'stroke-width': .05, 'stroke-linecap': 'round' }, V.club); V.hand = mk('rect', { x: -.1, y: -.2, width: .2, height: .4, rx: .07, fill: '#fff' }, V.club);
-  V.tee = mk('path', { fill: '#9f9c93' }, side); V.arrow = mk('g', { style: 'cursor:grab' }, side); mk('rect', { x: 0, y: -13, width: 84, height: 26, fill: 'transparent' }, V.arrow); mk('path', { d: 'M10-3H58V-9L74 0L58 9V3H10Z', fill: '#fff', opacity: .8 }, V.arrow); V.ball = mk('circle', { r: 5.6, fill: '#fff', stroke: '#1b241c' }, side); V.txt = mk('text', { fill: '#fff', 'font-size': 13, 'font-weight': 700, x: 204, y: 18, 'text-anchor': 'end' }, side); V.rpm = mk('text', { fill: '#cfd8c8', 'font-size': 11, x: 204, y: 33, 'text-anchor': 'end' }, side); V.con = mk('text', { x: 6, y: 18, 'font-size': 13, 'font-weight': 800 }, side);
+  V.tee = mk('path', { fill: '#9f9c93' }, side); V.arrow = mk('g', { style: 'cursor:grab' }, side); mk('rect', { x: 0, y: -13, width: 84, height: 26, fill: 'transparent' }, V.arrow); mk('path', { d: 'M10-3H58V-9L74 0L58 9V3H10Z', fill: '#fff', opacity: .8 }, V.arrow); V.ball = mk('circle', { r: 5.6, fill: '#fff', stroke: '#1b241c' }, side); V.txt = mk('text', { fill: '#fff', 'font-size': 13, 'font-weight': 700, x: 204, y: 18, 'text-anchor': 'end' }, side); V.rpm = mk('text', { fill: '#cfd8c8', 'font-size': 11, x: 204, y: 33, 'text-anchor': 'end' }, side); V.con = mk('text', { x: 6, y: 18, 'font-size': 13, 'font-weight': 800 }, side); V.push = mk('path', { fill: 'none', stroke: '#ffc200', 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, side); side.insertBefore(V.push, V.arm);
   drag(); }
 /* side geometry: club-head points relative to the hands, from the scene */
-const rot = (x, y, a) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)], loc = p => rot(p[0] - 4.32, p[1] + 1.85, 34.38 * D);
-const HC = { Driver: [[3.3236, -3.3321], [3.3841, -3.1917], [3.2992, -3.391], 20], Hybrid: [[3.3832, -3.3126], [3.4081, -3.1845], [3.3703, -3.4], 24.37], Iron: [[3.3476, -3.2105], [3.3573, -3.0405], [3.3609, -3.388], 36.56], Wedge: [[3.3792, -3.1643], [3.2766, -2.9937], [3.3967, -3.3915], 49], Putter: [[3.3917, -3.2205], [3.4805, -3.1283], [3.3737, -3.2844], 3] };
+const rot = (x, y, a) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)], { HC, loc } = window.Stick;
 const U = 58, X0 = 4.461 - 1.62, Y0 = -.27, sx = x => (x - X0) * U, sy = y => (Y0 - y) * U;
 const GROUND = [['#6f8f5a', 'clean lie'], ['#b7ae93', 'bunker'], ['#35603b', 'tall grass']], CON = { Perfect: '#ffee39', Good: '#6dff45', Thin: '#ffeb00', Fat: '#e479ff', Topped: '#ff7a45', Ground: '#ff7e83' };
 function draw(st, lie, tee, rpm) {
@@ -691,10 +775,13 @@ function draw(st, lie, tee, rpm) {
   T.knob.setAttribute('fill', grad(SIDE, .5 + st.angle / c.angMax / 2));
   $('angleN').style.color = grad(SIDE, .5 + st.angle / c.angMax / 2); $('spinN').style.color = grad(SIDE, .5 + (c.spinMax ? spin / c.spinMax / 2 : 0));
   // side view at the moment of impact
-  const gy = sy(-3.9994); V.ground.setAttribute('y', gy); V.ground.setAttribute('fill', GROUND[lie][0]); V.gt.textContent = GROUND[lie][1]; const h = HC[st.club], L = loc(h[0]), P = loc(h[1]), Q = loc(h[2]), a0 = (st.loft - h[3]) * D, by = tee ? -3.837 : -3.927, lift = { Thin: .13, Topped: .2, Fat: -.2, Ground: -.34 }[st.contact] || 0, l = rot(...L, a0), m = 4.446 + st.stance * .8, bk0 = lv ? lv.back * D : 0, a = a0 - bk0 * 1.35, h0 = [4.461 - .1 - l[0], by - l[1] + lift], hr = rot(h0[0] - m, h0[1] + 1.222, -bk0), hands = [m + hr[0], hr[1] - 1.222];
-  V.man.setAttribute('transform', `translate(${sx(m)} ${sy(-1.35)})`); V.arm.setAttribute('d', `M${sx(m) - 14} ${sy(-1.05)}L${sx(hands[0])} ${sy(hands[1])}L${sx(m) + 14} ${sy(-1.05)}`);
+  const gy = sy(-3.9994); V.ground.setAttribute('y', gy); V.ground.setAttribute('fill', GROUND[lie][0]); V.gt.textContent = GROUND[lie][1]; const h = HC[st.club], L = loc(h[0]), P = loc(h[1]), Q = loc(h[2]), a0 = (st.loft - h[3]) * D, by = tee ? -3.837 : -3.927, lift = { Thin: .13, Topped: .2, Fat: -.2, Ground: -.34 }[st.contact] || 0, l = rot(...L, a0), m = 4.446 + st.stance * .8, bk0 = lv ? lv.back * D : 0, body = lv && lv.body, a = body ? body.th : a0 - bk0 * 1.35, h0 = [4.461 - .1 - l[0], by - l[1] + lift], hr = rot(h0[0] - m, h0[1] + 1.222, -bk0), hands = body ? body.p : [m + hr[0], hr[1] - 1.222], up = body ? body.cen[1] + 1.222 : 0;
+  // the stick swing needs room for the whole swing, so the picture zooms out
+  if (side.dataset.wide !== String(!!body)) { side.dataset.wide = String(!!body); side.setAttribute('viewBox', body ? '-117 -205 420 488' : '0 0 210 244'); V.con.setAttribute('transform', body ? 'translate(-117 -205) scale(2)' : ''); } vis(V.trail, body); vis(V.push, body && body.push > .02);
+  if (body) { V.trail.setAttribute('d', body.trail.map((q, i) => (i ? 'L' : 'M') + sx(q[0]).toFixed(1) + ' ' + sy(q[1]).toFixed(1)).join('')); V.trail.setAttribute('stroke', lv.hideLine ? '#f5f5f5' : grad(POWER, body.pow)); const ex = sx(hands[0]) + body.stick[0] * 105, ey = sy(hands[1]) - body.stick[1] * 105, an = Math.atan2(-body.stick[1], body.stick[0]), w = (o) => (ex + Math.cos(an + o) * 24).toFixed(1) + ' ' + (ey + Math.sin(an + o) * 24).toFixed(1); V.push.setAttribute('d', `M${sx(hands[0])} ${sy(hands[1])}L${ex} ${ey}M${w(2.6)}L${ex} ${ey}L${w(-2.6)}`); V.push.setAttribute('opacity', Math.min(1, .25 + body.push * .75)); }
+  V.man.setAttribute('transform', `translate(${sx(m)} ${sy(-1.35 + up)})`); V.arm.setAttribute('d', `M${sx(m) - 14} ${sy(-1.05 + up)}L${sx(hands[0])} ${sy(hands[1])}L${sx(m) + 14} ${sy(-1.05 + up)}`);
   V.club.setAttribute('transform', `translate(${sx(hands[0])} ${sy(hands[1])}) scale(${U} ${-U}) rotate(${a / D})`); V.shaft.setAttribute('d', `M0 0L${P[0] - .1} ${P[1]}`); const bk = st.club === 'Driver' ? .5 : st.club === 'Hybrid' ? .4 : st.club === 'Putter' ? .3 : .12; V.face.setAttribute('d', `M${P[0]} ${P[1]}L${Q[0]} ${Q[1]}`); V.head.setAttribute('d', `M${P[0]} ${P[1]}L${Q[0]} ${Q[1]}L${Q[0] - bk * .7} ${Q[1] + .02}Q${Q[0] - bk * 1.25} ${Q[1] + .06} ${P[0] - bk * .6} ${P[1] - .03}Z`);
-  V.ball.setAttribute('cx', sx(4.461)); V.ball.setAttribute('cy', sy(by)); V.tee.setAttribute('d', tee ? `M${sx(4.461) - 4} ${sy(by) + 5}h8l-3 6h-2z` : ''); V.arrow.setAttribute('transform', `translate(${sx(4.461)} ${sy(by)}) rotate(${-st.loft})`); V.txt.textContent = st.loft.toFixed(1) + '°'; V.rpm.textContent = rpm || ''; vis(V.arrow, !lv); vis(V.txt, !lv); vis(V.rpm, !lv); if (lv) { V.con.textContent = lv.con === 'Good' ? 'Good Contact' : lv.con === 'Ground' ? 'Hit Ground' : lv.con; V.con.setAttribute('fill', CON[lv.con] || '#fff'); return; }
+  V.ball.setAttribute('cx', sx(4.461)); V.ball.setAttribute('cy', sy(by)); V.tee.setAttribute('d', tee ? `M${sx(4.461) - 4} ${sy(by) + 5}h8l-3 6h-2z` : ''); V.arrow.setAttribute('transform', `translate(${sx(4.461)} ${sy(by)}) rotate(${-st.loft})`); V.txt.textContent = st.loft.toFixed(1) + '°'; V.rpm.textContent = rpm || ''; vis(V.arrow, !lv); vis(V.txt, !lv); vis(V.rpm, !lv); if (lv) { V.con.textContent = lv.con === 'Good' ? 'Good Contact' : lv.con === 'Ground' ? 'Hit Ground' : lv.con === 'Miss' ? 'Missed' : lv.con; V.con.setAttribute('fill', CON[lv.con] || '#fff'); return; }
   V.con.textContent = st.contact === 'Good' ? 'Good Contact' : st.contact === 'Ground' ? 'Hit Ground' : st.contact; V.con.setAttribute('fill', CON[st.contact]);
 }
 const at = (svg, e) => { const r = svg.getBoundingClientRect(), v = svg.viewBox.baseVal; return [(e.clientX - r.left) / r.width * v.width, (e.clientY - r.top) / r.height * v.height]; };
@@ -712,7 +799,8 @@ function drag() {
 window.Panels = { draw, init: h => { H = h; }, power: t => grad(POWER, t), wind: mph => grad(WIND, mph / 37.5), side: t => grad(SIDE, t), CON };
 })();
 </script>
-<script>/* Swing it yourself. Face, path and drift are the game's own rules (sim.js Drift). Power and contact replace the game's mouse swing with hold, let go, tap. */
+<script>/* Swing it yourself. Face, path and drift are the game's own rules (sim.js Drift). On keys and touch, power and contact replace the game's mouse swing with hold, let go, tap.
+   With a controller the right stick swings the club with the game's own physics (stick.js). */
 (function () {
 'use strict';
 const S = window.Sim, $ = id => document.getElementById(id), root = document.documentElement;
@@ -735,21 +823,74 @@ const HOLD = touch ? 'Square the face, then hold Swing' : 'Square the face (A, D
 const clearKeys = () => { for (const k in key) key[k] = 0; };
 /* every way of steering ends up here: keys, buttons and the arrows in the picture. Returns false when not swinging */
 const steer = (k, v) => { if (!on) return false; key[k] = v && phase !== 'done' && phase !== 'help' ? 1 : 0; return true; };
-const lights = () => { document.querySelectorAll('[data-hold]').forEach(b => b.classList.toggle('down', !!key[b.dataset.hold])); document.querySelectorAll('#spinPanel [data-key]').forEach(b => { b.style.opacity = !on || key[b.dataset.key.toLowerCase()] ? '' : .6; }); };
-const seen = v => { try { if (v) localStorage.setItem('ngg-howto', '1'); return localStorage.getItem('ngg-howto'); } catch (e) { return '1'; } };
+const lights = () => { document.querySelectorAll('[data-hold]').forEach(b => b.classList.toggle('down', !!key[b.dataset.hold])); document.querySelectorAll('#spinPanel [data-key]').forEach(b => { b.style.opacity = !on || key[b.dataset.key.toLowerCase()] || ({ A: -lx, D: lx, Q: -trg, E: trg })[b.dataset.key] > .1 ? '' : .6; }); };
+const seen = (v, k) => { k = k || (pad ? 'ngg-padhow' : 'ngg-howto'); try { if (v) localStorage.setItem(k, '1'); return localStorage.getItem(k); } catch (e) { return '1'; } };
 function help(open) { if (open ? phase !== 'stance' : phase !== 'help') return; phase = open ? 'help' : 'stance'; $('swHelp').hidden = !open; clearKeys(); if (!open) seen(true); }
 const narrow = () => matchMedia('(max-width:980px)').matches;
 
-function begin() {
-  if (on || !A || !A.ready()) return; const s = st(), c = S.CLUBS[s.club]; on = true; phase = 'stance'; con = ''; ms = null; note = ''; clearKeys(); spaceDown = false;
+/* ---------------- controller: same buttons as the game, and the real stick swing from stick.js */
+const K = window.Stick; let pad = false, gpI = -1, was = [], body = null, bAcc = 0, prv = null, stick = [0, 0], lx = 0, trg = 0, trace = [], shown = [], head = [], practice = false, knee = 0, aimV = 3, latch = false, flash = 0, rev = null, watching = false;
+const pads = () => { try { return Array.from(navigator.getGamepads()).filter(p => p && p.connected && p.axes.length >= 4); } catch (e) { return []; } };
+const DEF = 'Hold the right stick back, then sweep through';
+function newBody() { const s = st(); body = new K.Body(s.club, { lie: A.lie(), tee: A.tee(), stance: s.stance, knee }); bAcc = 0; prv = null; trace = []; head = []; }
+function usePad(v) { if (pad === v) return; pad = v; root.classList.toggle('padmode', v); if (!on) return; con = ''; flash = 0; if (v) { newBody(); say(DEF); if (!seen(0, 'ngg-padhow')) help(true); } else { body = null; if (phase === 'help') help(false); say(HOLD); } if (narrow()) A.fit(); }
+function poll(dt) {
+  const all = pads(); if (!all.length) { was = []; stick = [0, 0]; lx = trg = 0; if (pad) usePad(false); return; }
+  const live = document.hasFocus() && !document.hidden, busy = p => p.buttons.some(b => b.pressed) || p.axes.slice(0, 4).some(a => Math.abs(a) > .3), g = all.find(p => p.index === gpI && busy(p)) || all.find(busy) || all.find(p => p.index === gpI) || all[0]; if (g.index !== gpI) { gpI = g.index; was = []; }
+  const val = i => live && g.buttons[i] ? Math.max(g.buttons[i].value || 0, +g.buttons[i].pressed) : 0, now = g.buttons.map((b, i) => val(i) > .5), hit = i => now[i] && !was[i], ax = i => live ? g.axes[i] : 0; // a page in the background must not swing while the real game is being played
+  stick = K.round(ax(2), -ax(3), 2); lx = K.axis(ax(0)); const mv = K.round(ax(0), -ax(1), 1), lt = val(6), rt = val(7); trg = lt && rt ? 0 : rt - lt;
+  if (on && !pad && (phase === 'stance' || phase === 'help') && (Math.hypot(stick[0], stick[1]) > .2 || Math.abs(lx) > .2 || now.some(Boolean))) { usePad(true); was = now; return; }
+  const a = hit(0), b = hit(1), aim = (now[5] ? 1 : 0) - (now[4] ? 1 : 0), r3 = hit(11), l3 = hit(10); was = now;
+  if (phase === 'help') { if (a || b) help(false); return; }
+  if (!on ? !A.ready() || $('simTab').hidden : phase !== 'stance') return;
+  if (aim) { aimV += (50 - aimV) * Math.min(1, dt * .3); A.aim(aim * aimV * dt); } else aimV = 3;
+  if (b) { const again = on; if (A.undo() && again) begin(true); return; }
+  if (a) { if (on) end(); else begin(true); return; }
+  if (Math.abs(mv[1]) < .1) latch = false; if (now[2] && !latch && Math.abs(mv[1]) > .3) { latch = true; A.club(mv[1] > 0 ? -1 : 1); if (on) { const c = S.CLUBS[st().club]; d.c = c; d.a = Math.max(-c.angMax, Math.min(c.angMax, d.a)); d.p = Math.max(-c.spinMax, Math.min(c.spinMax, d.p)); zones(); newBody(); } }
+  if (!on) return;
+  if (r3) { practice = !practice; flash = 0; con = ''; }
+  if (now[3]) { const s = st(), top = s.club === 'Putter' ? .5 : 1, go = .6 * dt; if (Math.abs(mv[0]) > .3) s.stance = Math.max(-top, Math.min(top, s.stance + Math.sign(mv[0]) * go / .8)); if (Math.abs(mv[1]) > .3) knee = Math.max(-.3, Math.min(.3, knee + Math.sign(mv[1]) * go)); if (l3) s.stance = knee = 0; body.stand(s.stance, knee); }
+}
+/* one frame of the stick swing */
+function swingStep(dt, now) {
+  trace.push([now / 1000, stick[0], stick[1]]); while (trace.length > 2 && now / 1000 - trace[0][0] > 4) trace.shift(); bAcc += dt;
+  while (bAcc >= K.DT) { bAcc -= K.DT; prv = { p: body.p.slice(), th: body.th }; const h = body.step(stick[0], stick[1]); head.push(body.last[0].slice()); if (head.length > 13) head.shift(); if (h && touched(h, now)) return; }
+}
+function touched(h, now) {
+  const s = st(), c = S.CLUBS[s.club], p = h.P / c.max * 100; if (h.type === 'Miss' && p < 4) return false; rev = K.review(trace); shown = trace.slice(-150); coach(h.type, s.club);
+  if (h.type === 'Miss' || practice) { con = h.type; flash = now + 2600; say(h.type === 'Miss' ? 'Over the ball. No stroke, go again.' : 'Practice: ' + (con === 'Ground' ? 'hit ground' : con) + ', ' + p.toFixed(0) + '%, launch ' + h.loft.toFixed(0) + '°'); return false; }
+  pw = p; strike(0, h); return true;
+}
+function coach(type, club) {
+  const r = rev, low = type === 'Ground' || type === 'Fat', high = /Thin|Topped|Miss/.test(type), back = r && r.back !== undefined ? (r.back + 360) % 360 : undefined; let t = '';
+  if (!r) { $('pcA').textContent = ''; $('pcB').textContent = low ? 'The club dropped too low.' : ''; return; }
+  const want = K.sweepFor(club, back === undefined ? 180 : back), w = want.toFixed(2) + ' s'; $('pcA').textContent = back === undefined ? 'No backswing, finish ' + K.clock(r.end) : K.clock(back) + ' to ' + K.clock(r.end) + ' in ' + r.sweep.toFixed(2) + ' s';
+  if (r.push < .95 && (low || high)) t = 'Push all the way to the rim as you swing through.';
+  else if (low) t = 'Too low. ' + (r.sweep > want + .07 ? 'The sweep was slow: aim for about ' + w + '.' : r.end < -20 ? 'Finish higher, nearer 3:30.' : 'Sweep a little quicker.');
+  else if (high) t = 'Too high. ' + (r.end > -10 ? 'Finish lower, nearer 3:30.' : back !== undefined && r.sweep < want - .07 ? 'The sweep was rushed: aim for about ' + w + '.' : 'Dip lower through the bottom.');
+  else t = 'Clean contact.'; $('pcB').textContent = t;
+}
+let V = null; const el = (t, a, p) => { const e = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; }, RIM = 44, pol = (deg, r) => [Math.cos(deg * Math.PI / 180) * r, -Math.sin(deg * Math.PI / 180) * r];
+function dial(now) {
+  const v = $('stickView'); if (!V) { V = {}; el('circle', { r: RIM, fill: '#18201a', stroke: '#465a4c', 'stroke-width': 2 }, v); for (const [deg, t] of [[210, '8'], [180, '9'], [150, '10'], [120, '11'], [-15, '3:30']]) { const a = pol(deg, RIM - 5), b = pol(deg, RIM + 1), c = pol(deg, RIM + (deg < 0 ? 12 : 9)); el('path', { d: 'M' + a + 'L' + b, stroke: '#b5c0b1', 'stroke-width': 2 }, v); el('text', { x: c[0], y: c[1] + 3.5, 'text-anchor': 'middle', 'font-size': 10, fill: '#b5c0b1' }, v).textContent = t; }
+    V.goal = el('circle', { r: 6, fill: 'none', stroke: '#fff', 'stroke-width': 2.5 }, v); V.line = el('path', { fill: 'none', stroke: '#ffc200', 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, v); V.dot = el('circle', { r: 5, fill: '#fff' }, v); }
+  const s = st(), h = K.holdAt(s.club, s.pow), pts = q => q.map((p, i) => (i ? 'L' : 'M') + (p[1] * RIM).toFixed(1) + ' ' + (-p[2] * RIM).toFixed(1)).join(''), moving = phase !== 'done' && Math.hypot(stick[0], stick[1]) > .05; V.goal.style.display = h === null ? 'none' : ''; if (h !== null) { const p = pol(h, RIM); V.goal.setAttribute('cx', p[0]); V.goal.setAttribute('cy', p[1]); }
+  V.line.setAttribute('d', pts(moving ? trace.filter(p => now / 1000 - p[0] < 1.2) : shown)); V.line.setAttribute('opacity', moving ? 1 : .6); V.dot.setAttribute('cx', stick[0] * RIM); V.dot.setAttribute('cy', -stick[1] * RIM);
+  if (!rev) { $('pcA').textContent = h === null ? 'Short tap, then through' : 'Hold back at ' + K.clock(h) + ' for ' + s.pow.toFixed(0) + '%'; $('pcB').textContent = h === null ? 'About 0.2 s toward 8:00, then to 3:30.' : 'Then sweep under to 3:30 in about ' + K.sweepFor(s.club, h).toFixed(2) + ' s.'; }
+}
+function bodyPose() { const f = Math.min(1, bAcc / K.DT), q = prv && phase !== 'done' ? prv : body, p = [0, 1].map(k => q.p[k] + (body.p[k] - q.p[k]) * f); return { p, th: q.th + (body.th - q.th) * f, cen: body.cen, stick, push: Math.hypot(stick[0], stick[1]), trail: head, pow: body.P / S.CLUBS[st().club].max }; }
+function watch() { if (watching || !pads().length) return; watching = true; if (!st().swung) $('swLast').textContent = 'Controller ready: press A (or Cross) to step up.'; let t = performance.now(); const go = n => { if (!pads().length) { watching = false; if (!on) poll(0); return; } if (!on) poll(Math.min(.05, (n - t) / 1000)); t = n; requestAnimationFrame(go); }; requestAnimationFrame(go); }
+
+function begin(byPad) {
+  if (on || !A || !A.ready()) return; const s = st(), c = S.CLUBS[s.club]; on = true; phase = 'stance'; con = ''; ms = null; note = ''; clearKeys(); spaceDown = false; pad = !!byPad; practice = false; flash = 0; root.classList.toggle('padmode', pad); if (pad) newBody();
   d = new S.Drift(s.club, s.diff); d.a = s.angle; d.p = c.spinMul && s.diff !== 2 ? -s.spin / 10 / c.spinMul : 0;
   const card = document.querySelector('.game'); scroll = window.scrollY; card.style.minHeight = narrow() ? '' : card.offsetHeight + 'px'; root.classList.add('swinging'); $('swingBox').hidden = false; $('diff').value = s.diff; $('oLive').checked = s.live;
-  if (document.activeElement) document.activeElement.blur(); zones(); say(HOLD);
+  if (document.activeElement) document.activeElement.blur(); zones(); say(pad ? DEF : HOLD);
   if (narrow()) A.fit(); else { const r = card.getBoundingClientRect(), need = $('swingBox').getBoundingClientRect().bottom + 12 - innerHeight; if (need > 0) window.scrollBy(0, Math.min(need, r.top - 8)); }
-  last = performance.now(); acc = 0; pathT = 0; if (touch && !seen()) help(true); requestAnimationFrame(tick);
+  last = performance.now(); acc = 0; pathT = 0; if ((touch || pad) && !seen()) help(true); requestAnimationFrame(tick);
 }
 function end() {
-  if (!on) return; on = false; phase = ''; clearKeys(); lights(); $('swHelp').hidden = true; root.classList.remove('swinging'); $('swingBox').hidden = true; document.querySelector('.game').style.minHeight = ''; window.scrollTo(0, scroll); A.fresh(); if (narrow()) A.fit();
+  if (!on) return; on = false; phase = ''; clearKeys(); lights(); $('swHelp').hidden = true; root.classList.remove('swinging', 'padmode'); pad = false; body = null; $('swingBox').hidden = true; document.querySelector('.game').style.minHeight = ''; window.scrollTo(0, scroll); A.fresh(); if (narrow()) A.fit();
 }
 function zones() {
   const s = st(), w = WIN[s.diff], C = window.Panels.CON, pc = v => ((v - T0) / (T1 - T0) * 100).toFixed(2) + '%', put = s.club === 'Putter', lie = A.lie(), z = [[T0, -w.edge, '#5a3336'], [-w.edge, -w.good, put ? C.Good : C.Fat], [-w.good, -w.perfect, C.Good], [-w.perfect, w.perfect, lie ? C.Good : C.Perfect], [w.perfect, w.good, C.Good], [w.good, w.edge, put ? C.Good : '#b9a200'], [w.edge, T1, C.Topped]];
@@ -764,29 +905,31 @@ function release(t) {
   if (phase !== 'back') return; pw = level((t - t0) / 1000, st().club) * 100; if (pw < 3) { phase = 'stance'; say('Too short. Hold it longer.'); return; }
   phase = 'down'; t0 = t; tImp = t + downTime(pw);
 }
-function strike(e) {
-  const s = st(), c = S.CLUBS[s.club], m = c.spinMax * c.spinMul; ms = e; con = contactAt(e, s.diff, s.club, A.lie()); phase = 'done'; const spin = Math.max(-m, Math.min(m, d.spin));
+function strike(e, h) {
+  const s = st(), c = S.CLUBS[s.club], m = c.spinMax * c.spinMul; ms = e; con = h ? h.type : contactAt(e, s.diff, s.club, A.lie()); if (h) ms = null; phase = 'done'; const spin = Math.max(-m, Math.min(m, d.spin));
   const a = Math.abs(d.a) < .05 ? 'face square' : 'face ' + Math.abs(d.a).toFixed(1) + '° ' + (d.a > 0 ? 'left' : 'right'), p = Math.abs(spin) < .005 ? '' : ', spin ' + Math.abs(spin * 10).toFixed(1) + (spin > 0 ? ' left' : ' right');
-  note = (con === 'Ground' ? 'Hit ground' : con) + ', ' + pw.toFixed(0) + '%, ' + a + p; say(note); clearKeys(); paint(performance.now()); A.hit({ power: c.max * pw / 100, angle: d.a, spin, contact: con }, note);
+  note = (con === 'Ground' ? 'Hit ground' : con) + ', ' + pw.toFixed(0) + '%, ' + a + p; say(note); clearKeys(); paint(performance.now()); s.swung = true; A.hit(Object.assign({ power: c.max * pw / 100, angle: d.a, spin, contact: con }, h ? { loft: h.loft } : null), note);
 }
 function tick(now) {
-  if (!on) return; const dt = Math.min(.05, (now - last) / 1000); last = now;
-  if (phase !== 'done' && phase !== 'help') { acc += dt; while (acc >= 1 / 120) { d.step(1 / 120, key.a - key.d, key.e - key.q); acc -= 1 / 120; }
+  if (!on) return; const dt = Math.min(.05, (now - last) / 1000); last = now; poll(dt); if (!on) return;
+  if (phase !== 'done' && phase !== 'help') { acc += dt; while (acc >= 1 / 120) { d.step(1 / 120, Math.max(-1, Math.min(1, key.a - key.d - lx)), Math.max(-1, Math.min(1, key.e - key.q + trg))); acc -= 1 / 120; }
+    if (pad) { swingStep(dt, now); if (phase === 'stance' && now > flash) { con = ''; say(practice ? 'Practice. Click right stick to hit.' : DEF); } }
     if (phase === 'down' && now - tImp > T1) { phase = 'stance'; con = ''; say('Missed the ball. No stroke, go again.'); }
     if (phase === 'back') say('Let go near ' + st().pow.toFixed(0) + '%'); else if (phase === 'down') say(touch ? 'Tap on the centre line' : 'Space on the centre line');
     if (st().live && st().diff !== 2 && now - pathT > 110) { pathT = now; A.path({ angle: d.a, spin: d.spin, power: S.CLUBS[st().club].max * (phase === 'down' ? pw : st().pow) / 100, contact: 'Good' }); } }
   paint(now); requestAnimationFrame(tick);
 }
 function paint(now) {
-  const s = st(), hard = s.diff === 2, lv = phase === 'back' ? level((now - t0) / 1000, s.club) * 100 : phase === 'stance' || phase === 'help' ? 0 : pw, top = 30 + 1.0 * pw; let back = 0;
+  const s = st(), hard = s.diff === 2, lv = pad && body ? phase === 'done' ? pw : body.P / S.CLUBS[s.club].max * 100 : phase === 'back' ? level((now - t0) / 1000, s.club) * 100 : phase === 'stance' || phase === 'help' ? 0 : pw, top = 30 + 1.0 * pw; let back = 0;
   if (phase === 'back') back = 30 * Math.min(1, lv / 4) + 1.0 * lv; else if (phase === 'down') { const u = Math.max(0, (now - t0) / (tImp - t0)); back = u < 1 ? top * (1 - u * u) : -(u - 1) * 2 * top; }
-  A.draw({ angle: d.a, spin: d.spin * 10, back: Math.max(-110, back), con: phase === 'done' ? con : '', hideLine: hard, plan: { angle: s.angle, spin: hard ? null : s.spin } });
+  A.draw({ angle: d.a, spin: d.spin * 10, back: Math.max(-110, back), con: phase === 'done' || pad ? con : '', body: pad && body ? bodyPose() : null, hideLine: hard, plan: { angle: s.angle, spin: hard ? null : s.spin } });
   const f = $('swFace'), p = $('swSpin'), sp = d.spin * 10; f.textContent = Math.abs(d.a).toFixed(1) + '°' + (Math.abs(d.a) < .05 ? '' : d.a > 0 ? ' left' : ' right'); f.style.color = window.Panels.side(.5 + d.a / S.CLUBS[s.club].angMax / 2);
   p.textContent = Math.abs(sp).toFixed(1) + (Math.abs(sp) < .05 ? '' : sp > 0 ? ' left' : ' right'); p.style.color = window.Panels.side(.5 + sp / 8);
   $('swPow').textContent = hard && phase !== 'done' ? '?' : lv.toFixed(0) + '%'; $('mPow').firstElementChild.style.left = s.pow + '%'; const mk = $('mPow').lastElementChild; mk.style.left = lv + '%'; mk.hidden = hard && phase !== 'done';
-  const k = $('mCon').lastElementChild, v = phase === 'down' ? now - tImp : phase === 'done' ? ms : null; k.hidden = v === null; if (v !== null) k.style.left = Math.max(0, Math.min(100, (v - T0) / (T1 - T0) * 100)) + '%';
+  const k = $('mCon').lastElementChild, v = phase === 'down' ? now - tImp : phase === 'done' ? ms : null; // no contact strip with a controller
+   k.hidden = v === null; if (v !== null) k.style.left = Math.max(0, Math.min(100, (v - T0) / (T1 - T0) * 100)) + '%';
   $('btnSw').textContent = phase === 'back' ? 'Let go' : phase === 'down' ? 'Tap!' : phase === 'done' ? con === 'Ground' ? 'Hit ground' : con : 'Hold to swing'; $('btnSw').style.background = phase === 'done' ? window.Panels.CON[con] : ''; $('btnSw').classList.toggle('lit', phase === 'done');
-  $('btnOff').disabled = phase === 'done'; $('diff').disabled = $('btnHow').disabled = phase !== 'stance'; lights();
+  if (pad && body) dial(now); $('btnOff').disabled = phase === 'done'; $('diff').disabled = $('btnHow').disabled = phase !== 'stance'; lights();
 }
 /* events carry the time they happened, which is steadier than the time they are handled */
 const when = e => { const n = performance.now(); return e.timeStamp > 0 && Math.abs(n - e.timeStamp) < 400 ? e.timeStamp : n; };
@@ -794,13 +937,13 @@ function wire() {
   const b = $('btnSw'); let id = null; b.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); b.oncontextmenu = e => e.preventDefault();
   b.onpointerdown = e => { if (e.button) return; e.preventDefault(); id = e.pointerId; b.setPointerCapture(id); press(when(e)); }; b.onpointerup = e => { if (e.pointerId === id) { id = null; release(when(e)); } }; b.onpointercancel = () => { id = null; if (phase === 'back') { phase = 'stance'; say(HOLD); } };
   document.querySelectorAll('[data-hold]').forEach(h => { const set = v => steer(h.dataset.hold, v); h.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); h.oncontextmenu = e => e.preventDefault(); h.onpointerdown = e => { e.preventDefault(); h.setPointerCapture(e.pointerId); set(1); }; h.onpointerup = h.onpointercancel = h.onlostpointercapture = () => set(0); });
-  addEventListener('keydown', e => { if (!on || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase(); if (phase === 'help') { if (k === 'escape' || k === ' ' || k === 'enter') { if (!e.repeat) help(false); } else return; } else if (k in key) steer(k, true); else if (k === ' ') { if (!e.repeat && !spaceDown) { spaceDown = true; press(when(e)); } } else if (k === 'escape') { if (phase !== 'done') end(); } else return; e.preventDefault(); e.stopImmediatePropagation(); }, true);
+  addEventListener('keydown', e => { if (!on || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase(); if (phase === 'help') { if (k === 'escape' || k === ' ' || k === 'enter') { if (!e.repeat) help(false); } else return; } else if (k in key) steer(k, true); else if (k === ' ') { if (!e.repeat && !spaceDown) { spaceDown = true; if (pad && phase === 'stance') usePad(false); press(when(e)); } } else if (k === 'escape') { if (phase !== 'done') end(); } else return; e.preventDefault(); e.stopImmediatePropagation(); }, true);
   addEventListener('keyup', e => { if (!on) return; const k = e.key.toLowerCase(); if (k in key) steer(k, false); else if (k === ' ') { spaceDown = false; release(when(e)); e.preventDefault(); } }, true);
   const lose = () => { if (!on) return; clearKeys(); spaceDown = false; if (phase === 'back' || phase === 'down') { phase = 'stance'; say(HOLD); } }; addEventListener('blur', lose); document.addEventListener('visibilitychange', () => { if (document.hidden) lose(); });
   $('btnHow').onclick = e => { e.target.blur(); help(true); }; $('btnGot').onclick = () => help(false); $('btnOff').onclick = end; $('oLive').onchange = e => { st().live = e.target.checked; e.target.blur(); A.save(); if (!st().live) A.fresh(); };
   $('diff').onchange = e => { const s = st(); s.diff = +e.target.value; e.target.blur(); const a = d.a, p = d.p; d = new S.Drift(s.club, s.diff); d.a = a; d.p = p; if (s.diff === 2) A.fresh(); zones(); A.save(); };
 }
-window.Play = { init: a => { A = a; wire(); }, begin, end, steer, get on() { return on; }, get phase() { return phase; }, get drift() { return d; }, get impact() { return tImp; }, contactAt, level, downTime, WIN };
+window.Play = { init: a => { A = a; wire(); addEventListener('gamepadconnected', watch); watch(); }, get pad() { return pad; }, get body() { return body; }, get practice() { return practice; }, get knee() { return knee; }, get review() { return rev; }, get stick() { return stick; }, begin, end, steer, get on() { return on; }, get phase() { return phase; }, get drift() { return d; }, get impact() { return tImp; }, contactAt, level, downTime, WIN };
 })();
 </script>
 <script>/* Page logic: map, controls, caddie, round tracking. Physics lives in sim.js. */
@@ -988,7 +1131,8 @@ function card() {
 $('cardT').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !anim) goHole(+b.dataset.h); });
 const newRound = () => ({ s: Array(9).fill(0), done: Array(9).fill(false) });
 function save() { try { localStorage.setItem('ngg-sim', JSON.stringify({ hole: st.hole, mode: st.mode, round: st.round, pos: st.pos, mph: st.mph, windTo: st.windTo, wait: st.wait, diff: st.diff, live: st.live, gust: st.gust })); } catch (e) { /* private mode: nothing to do */ } }
-$('btnHit').onclick = () => { Play.end(); hit(); }; $('btnPlay').onclick = () => Play.begin(); $('btnUndo').onclick = () => { if (!lastShot || anim) return; Play.end(); st.hole = lastShot.hole; st.pos = lastShot.pos; st.aim = lastShot.aim; if (st.round && st.mode === 'round') { st.round.s[st.hole] = lastShot.strokes; st.round.done[st.hole] = false; } lastShot = null; $('hole').value = st.hole; $('shotMsg').textContent = 'Last shot undone.'; card(); sync(); fit(); save(); };
+$('btnHit').onclick = () => { Play.end(); hit(); }; $('btnPlay').onclick = () => Play.begin();
+const undo = $('btnUndo').onclick = () => { if (!lastShot || anim) return false; Play.end(); st.hole = lastShot.hole; st.pos = lastShot.pos; st.aim = lastShot.aim; if (st.round && st.mode === 'round') { st.round.s[st.hole] = lastShot.strokes; st.round.done[st.hole] = false; } lastShot = null; $('hole').value = st.hole; $('shotMsg').textContent = 'Last shot undone.'; card(); sync(); fit(); save(); return true; };
 $('btnNew').onclick = () => { if (anim) return; st.round = newRound(); goHole(0); }; $('btnPlus').onclick = () => { st.round.s[st.hole]++; card(); save(); }; $('btnMinus').onclick = () => { st.round.s[st.hole] = Math.max(0, st.round.s[st.hole] - 1); card(); save(); }; $('btnDone').onclick = () => { st.round.done[st.hole] = !st.round.done[st.hole]; card(); save(); };
 $('mode').onchange = e => { if (anim) { e.target.value = st.mode; return; } Play.end(); st.mode = e.target.value; if (st.mode === 'round' && !st.round) st.round = newRound(); if (st.mode === 'round' && st.hole > 8) return goHole(0); if (st.mode === 'round') goHole(st.hole); card(); save(); };
 $('hole').onchange = e => goHole(+e.target.value);
@@ -1036,8 +1180,9 @@ cv.onpointermove = e => { const r = cv.getBoundingClientRect(), p = [e.clientX -
 cv.onpointerup = cv.onpointercancel = e => { const p = ptr.get(e.pointerId); ptr.delete(e.pointerId); if (!grab || !p) return; if (!grab.moved && e.type === 'pointerup' && !anim) { const w = toWorld(...p); if (grab.k === 'place') { st.pos = S.place(C, w[0], w[1]); const q = pin(); st.aim = Math.atan2(q[0] - w[0], q[2] - w[1]) / D2R; $('oPlace').checked = false; sync(); } else if (grab.k === 'pan') { st.aim = Math.atan2(w[0] - st.pos[0], w[1] - st.pos[2]) / D2R; sync(); } } if (grab.k === 'ball') save(); if (!ptr.size) { grab = null; dirty = true; } };
 function hover(p) { if (!C) return; const b = toScr(st.pos[0], st.pos[2]); cv.style.cursor = onAim(p) || Math.hypot(p[0] - b[0], p[1] - b[1]) < 16 ? 'grab' : ''; const w = toWorld(...p), s = C.slope(w[0], w[1], .6), g = Math.hypot(s[0], s[1]) * 100, wy = C.waterAt(w[0], w[1]), h = C.height(w[0], w[1]); $('hov').textContent = (wy > h ? 'Water' : S.SURF[C.surf(w[0], w[1])] + (C.tall(w[0], w[1]) ? ' + tall grass' : '')) + ' · ' + Math.hypot(w[0] - st.pos[0], w[1] - st.pos[2]).toFixed(0) + ' yd from ball · ' + (h - st.pos[1] >= 0 ? '+' : '−') + Math.abs(h - st.pos[1]).toFixed(1) + ' yd height · slope ' + g.toFixed(0) + '%'; }
 /* swing-it-yourself mode (play.js) */
-Play.init({ st, ready: () => !!C && !anim, lie: curLie, hit, save, fit, fresh: () => { needPred = true; sync(); }, path: o => { if (anim) return; pred = S.simulate(C, shotNow(o)); dirty = true; },
-  draw: o => Panels.draw(Object.assign({}, st, { angle: o.angle, spin: o.spin, contact: 'Good', anim: o }), curLie(), st.club === 'Driver' && C.surf(st.pos[0], st.pos[2]) === 6, '') });
+const onTee = () => st.club === 'Driver' && C.surf(st.pos[0], st.pos[2]) === 6;
+Play.init({ st, ready: () => !!C && !anim, lie: curLie, tee: onTee, undo: () => undo(), club: d => { const b = [...$('clubs').children]; b[(b.findIndex(x => x.dataset.v === st.club) + d + b.length) % b.length].click(); }, aim: v => { st.aim = norm(st.aim + v); if (!Play.on) sync(); else if (st.live && st.diff !== 2) dirty = true; else needPred = true; }, hit, save, fit, fresh: () => { needPred = true; sync(); }, path: o => { if (anim) return; pred = S.simulate(C, shotNow(o)); dirty = true; },
+  draw: o => Panels.draw(Object.assign({}, st, { angle: o.angle, spin: o.spin, contact: 'Good', anim: o }), curLie(), onTee(), '') });
 document.addEventListener('keydown', e => { if ($('simTab').hidden || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || (/BUTTON|TR|SUMMARY/.test(e.target.tagName) && /^( |Enter)$/.test(e.key)) || e.ctrlKey || e.metaKey || e.altKey) return; const f = e.shiftKey ? .1 : 1; if (e.key === 'ArrowLeft') st.aim -= f; else if (e.key === 'ArrowRight') st.aim += f; else if (e.key === 'ArrowUp') st.pow = Math.min(100, st.pow + f); else if (e.key === 'ArrowDown') st.pow = Math.max(1, st.pow - f); else if (/^[adqe]$/i.test(e.key)) nudge(e.key.toUpperCase(), e.shiftKey ? .1 : 1); else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat && !Play.on) e.key === ' ' ? Play.begin() : hit(); return; } else return; e.preventDefault(); sync(); });
 function loop(now) { if (anim) { anim.t += Math.min(.1, (now - anim.last) / 1000) * anim.sp; anim.last = now; dirty = true; if (anim.t >= anim.r.t) landed(anim.r); } if (C && needPred && !anim && !$('simTab').hidden) predict(); if (dirty && base && !$('simTab').hidden) { dirty = false; draw(); } requestAnimationFrame(loop); }
 new ResizeObserver(() => { dirty = true; if (pred) drawProfile(); }).observe(cv);
