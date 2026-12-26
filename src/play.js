@@ -18,7 +18,12 @@ const key = { a: 0, d: 0, q: 0, e: 0 };
 const st = () => A.st, say = t => { if ($('swMsg').textContent !== t) $('swMsg').textContent = t; };
 const touch = root.classList.contains('mobile');
 const HOLD = touch ? 'Square the face, then hold Swing' : 'Square the face (A, D), then hold Space';
-const clearKeys = () => { for (const k in key) key[k] = 0; document.querySelectorAll('[data-hold]').forEach(b => b.classList.remove('down')); };
+const clearKeys = () => { for (const k in key) key[k] = 0; };
+/* every way of steering ends up here: keys, buttons and the arrows in the picture. Returns false when not swinging */
+const steer = (k, v) => { if (!on) return false; key[k] = v && phase !== 'done' && phase !== 'help' ? 1 : 0; return true; };
+const lights = () => { document.querySelectorAll('[data-hold]').forEach(b => b.classList.toggle('down', !!key[b.dataset.hold])); document.querySelectorAll('#spinPanel [data-key]').forEach(b => { b.style.opacity = !on || key[b.dataset.key.toLowerCase()] ? '' : .6; }); };
+const seen = v => { try { if (v) localStorage.setItem('ngg-howto', '1'); return localStorage.getItem('ngg-howto'); } catch (e) { return '1'; } };
+function help(open) { if (open ? phase !== 'stance' : phase !== 'help') return; phase = open ? 'help' : 'stance'; $('swHelp').hidden = !open; clearKeys(); if (!open) seen(true); }
 const narrow = () => matchMedia('(max-width:980px)').matches;
 
 function begin() {
@@ -27,10 +32,10 @@ function begin() {
   const card = document.querySelector('.game'); scroll = window.scrollY; card.style.minHeight = narrow() ? '' : card.offsetHeight + 'px'; root.classList.add('swinging'); $('swingBox').hidden = false; $('diff').value = s.diff; $('oLive').checked = s.live;
   if (document.activeElement) document.activeElement.blur(); zones(); say(HOLD);
   if (narrow()) A.fit(); else { const r = card.getBoundingClientRect(), need = $('swingBox').getBoundingClientRect().bottom + 12 - innerHeight; if (need > 0) window.scrollBy(0, Math.min(need, r.top - 8)); }
-  last = performance.now(); acc = 0; pathT = 0; requestAnimationFrame(tick);
+  last = performance.now(); acc = 0; pathT = 0; if (touch && !seen()) help(true); requestAnimationFrame(tick);
 }
 function end() {
-  if (!on) return; on = false; phase = ''; clearKeys(); root.classList.remove('swinging'); $('swingBox').hidden = true; document.querySelector('.game').style.minHeight = ''; window.scrollTo(0, scroll); A.fresh(); if (narrow()) A.fit();
+  if (!on) return; on = false; phase = ''; clearKeys(); lights(); $('swHelp').hidden = true; root.classList.remove('swinging'); $('swingBox').hidden = true; document.querySelector('.game').style.minHeight = ''; window.scrollTo(0, scroll); A.fresh(); if (narrow()) A.fit();
 }
 function zones() {
   const s = st(), w = WIN[s.diff], C = window.Panels.CON, pc = v => ((v - T0) / (T1 - T0) * 100).toFixed(2) + '%', put = s.club === 'Putter', lie = A.lie(), z = [[T0, -w.edge, '#5a3336'], [-w.edge, -w.good, put ? C.Good : C.Fat], [-w.good, -w.perfect, C.Good], [-w.perfect, w.perfect, lie ? C.Good : C.Perfect], [w.perfect, w.good, C.Good], [w.good, w.edge, put ? C.Good : '#b9a200'], [w.edge, T1, C.Topped]];
@@ -52,14 +57,14 @@ function strike(e) {
 }
 function tick(now) {
   if (!on) return; const dt = Math.min(.05, (now - last) / 1000); last = now;
-  if (phase !== 'done') { acc += dt; while (acc >= 1 / 120) { d.step(1 / 120, key.a - key.d, key.e - key.q); acc -= 1 / 120; }
+  if (phase !== 'done' && phase !== 'help') { acc += dt; while (acc >= 1 / 120) { d.step(1 / 120, key.a - key.d, key.e - key.q); acc -= 1 / 120; }
     if (phase === 'down' && now - tImp > T1) { phase = 'stance'; con = ''; say('Missed the ball. No stroke, go again.'); }
     if (phase === 'back') say('Let go near ' + st().pow.toFixed(0) + '%'); else if (phase === 'down') say(touch ? 'Tap on the centre line' : 'Space on the centre line');
     if (st().live && st().diff !== 2 && now - pathT > 110) { pathT = now; A.path({ angle: d.a, spin: d.spin, power: S.CLUBS[st().club].max * (phase === 'down' ? pw : st().pow) / 100, contact: 'Good' }); } }
   paint(now); requestAnimationFrame(tick);
 }
 function paint(now) {
-  const s = st(), hard = s.diff === 2, lv = phase === 'back' ? level((now - t0) / 1000, s.club) * 100 : phase === 'stance' ? 0 : pw, top = 30 + 1.0 * pw; let back = 0;
+  const s = st(), hard = s.diff === 2, lv = phase === 'back' ? level((now - t0) / 1000, s.club) * 100 : phase === 'stance' || phase === 'help' ? 0 : pw, top = 30 + 1.0 * pw; let back = 0;
   if (phase === 'back') back = 30 * Math.min(1, lv / 4) + 1.0 * lv; else if (phase === 'down') { const u = Math.max(0, (now - t0) / (tImp - t0)); back = u < 1 ? top * (1 - u * u) : -(u - 1) * 2 * top; }
   A.draw({ angle: d.a, spin: d.spin * 10, back: Math.max(-110, back), con: phase === 'done' ? con : '', hideLine: hard, plan: { angle: s.angle, spin: hard ? null : s.spin } });
   const f = $('swFace'), p = $('swSpin'), sp = d.spin * 10; f.textContent = Math.abs(d.a).toFixed(1) + '°' + (Math.abs(d.a) < .05 ? '' : d.a > 0 ? ' left' : ' right'); f.style.color = window.Panels.side(.5 + d.a / S.CLUBS[s.club].angMax / 2);
@@ -67,19 +72,19 @@ function paint(now) {
   $('swPow').textContent = hard && phase !== 'done' ? '?' : lv.toFixed(0) + '%'; $('mPow').firstElementChild.style.left = s.pow + '%'; const mk = $('mPow').lastElementChild; mk.style.left = lv + '%'; mk.hidden = hard && phase !== 'done';
   const k = $('mCon').lastElementChild, v = phase === 'down' ? now - tImp : phase === 'done' ? ms : null; k.hidden = v === null; if (v !== null) k.style.left = Math.max(0, Math.min(100, (v - T0) / (T1 - T0) * 100)) + '%';
   $('btnSw').textContent = phase === 'back' ? 'Let go' : phase === 'down' ? 'Tap!' : phase === 'done' ? con === 'Ground' ? 'Hit ground' : con : 'Hold to swing'; $('btnSw').style.background = phase === 'done' ? window.Panels.CON[con] : ''; $('btnSw').classList.toggle('lit', phase === 'done');
-  $('btnOff').disabled = phase === 'done'; $('diff').disabled = phase !== 'stance';
+  $('btnOff').disabled = phase === 'done'; $('diff').disabled = $('btnHow').disabled = phase !== 'stance'; lights();
 }
 /* events carry the time they happened, which is steadier than the time they are handled */
 const when = e => { const n = performance.now(); return e.timeStamp > 0 && Math.abs(n - e.timeStamp) < 400 ? e.timeStamp : n; };
 function wire() {
   const b = $('btnSw'); let id = null; b.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); b.oncontextmenu = e => e.preventDefault();
   b.onpointerdown = e => { if (e.button) return; e.preventDefault(); id = e.pointerId; b.setPointerCapture(id); press(when(e)); }; b.onpointerup = e => { if (e.pointerId === id) { id = null; release(when(e)); } }; b.onpointercancel = () => { id = null; if (phase === 'back') { phase = 'stance'; say(HOLD); } };
-  document.querySelectorAll('[data-hold]').forEach(h => { const k = h.dataset.hold, set = v => { key[k] = v && phase !== 'done' ? 1 : 0; h.classList.toggle('down', !!key[k]); }; h.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); h.oncontextmenu = e => e.preventDefault(); h.onpointerdown = e => { e.preventDefault(); h.setPointerCapture(e.pointerId); set(1); }; h.onpointerup = h.onpointercancel = h.onlostpointercapture = () => set(0); });
-  addEventListener('keydown', e => { if (!on || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase(); if (k in key) { if (phase !== 'done') key[k] = 1; } else if (k === ' ') { if (!e.repeat && !spaceDown) { spaceDown = true; press(when(e)); } } else if (k === 'escape') { if (phase !== 'done') end(); } else return; e.preventDefault(); e.stopImmediatePropagation(); }, true);
-  addEventListener('keyup', e => { if (!on) return; const k = e.key.toLowerCase(); if (k in key) key[k] = 0; else if (k === ' ') { spaceDown = false; release(when(e)); e.preventDefault(); } }, true);
+  document.querySelectorAll('[data-hold]').forEach(h => { const set = v => steer(h.dataset.hold, v); h.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); h.oncontextmenu = e => e.preventDefault(); h.onpointerdown = e => { e.preventDefault(); h.setPointerCapture(e.pointerId); set(1); }; h.onpointerup = h.onpointercancel = h.onlostpointercapture = () => set(0); });
+  addEventListener('keydown', e => { if (!on || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase(); if (phase === 'help') { if (k === 'escape' || k === ' ' || k === 'enter') { if (!e.repeat) help(false); } else return; } else if (k in key) steer(k, true); else if (k === ' ') { if (!e.repeat && !spaceDown) { spaceDown = true; press(when(e)); } } else if (k === 'escape') { if (phase !== 'done') end(); } else return; e.preventDefault(); e.stopImmediatePropagation(); }, true);
+  addEventListener('keyup', e => { if (!on) return; const k = e.key.toLowerCase(); if (k in key) steer(k, false); else if (k === ' ') { spaceDown = false; release(when(e)); e.preventDefault(); } }, true);
   const lose = () => { if (!on) return; clearKeys(); spaceDown = false; if (phase === 'back' || phase === 'down') { phase = 'stance'; say(HOLD); } }; addEventListener('blur', lose); document.addEventListener('visibilitychange', () => { if (document.hidden) lose(); });
-  $('btnOff').onclick = end; $('oLive').onchange = e => { st().live = e.target.checked; e.target.blur(); A.save(); if (!st().live) A.fresh(); };
+  $('btnHow').onclick = e => { e.target.blur(); help(true); }; $('btnGot').onclick = () => help(false); $('btnOff').onclick = end; $('oLive').onchange = e => { st().live = e.target.checked; e.target.blur(); A.save(); if (!st().live) A.fresh(); };
   $('diff').onchange = e => { const s = st(); s.diff = +e.target.value; e.target.blur(); const a = d.a, p = d.p; d = new S.Drift(s.club, s.diff); d.a = a; d.p = p; if (s.diff === 2) A.fresh(); zones(); A.save(); };
 }
-window.Play = { init: a => { A = a; wire(); }, begin, end, get on() { return on; }, get phase() { return phase; }, get drift() { return d; }, get impact() { return tImp; }, contactAt, level, downTime, WIN };
+window.Play = { init: a => { A = a; wire(); }, begin, end, steer, get on() { return on; }, get phase() { return phase; }, get drift() { return d; }, get impact() { return tImp; }, contactAt, level, downTime, WIN };
 })();
