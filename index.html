@@ -178,7 +178,7 @@ capped at: driver 14, hybrid 13, iron 12, wedge 8, putter 2.5</pre>
 <h3>Contact</h3>
 <p>At impact the game compares the top and bottom edges of the club face with the ball:</p>
 <ul><li><b>Topped or Thin:</b> the bottom edge is above the ball's centre. Topped means it is more than halfway up from there.</li><li><b>Fat:</b> the bottom edge is well below the ball.</li><li><b>Ground:</b> the whole face is under the turf.</li><li><b>Good:</b> anything in between. <b>Perfect</b> means the face is centred to within 0.05, and it is only possible off a clean lie.</li></ul>
-<p>Perfect flies exactly like Good. The game launches both with the same code, so Perfect gives no extra distance or accuracy. It only changes the message, the sound and the sparkles, plus a few challenges that ask for one contact type. A putter can't be Fat or Thin.</p>
+<p>Perfect flies exactly like Good. The game launches both with the same code, so Perfect gives no extra distance or accuracy. It only changes the message, the sound and the sparkles, plus a few challenges that ask for one contact type. The label says where on the face the ball was struck. The launch angle is how far the face was tilted, and that does change the flight, whichever label you get. In simulated iron swings from 9:00, Good launched at 34.3° on average and Perfect at 35.0°, and both carried about 93 yards. Two Good shots differ from each other by more than that. A putter can't be Fat or Thin.</p>
 <div class="scroll"><table id="tbCon"></table></div>
 <h3>Launch angle and stance</h3>
 <p>The launch angle is simply how far the face is tilted when it touches the ball, and the game shows it after each shot. With a centred stance it is typically 18° for the driver, 21.5° for the hybrid, 34.5° for the iron and 46.5° for the wedge. Moving the golfer forward lowers it by up to about 16°, and moving back raises it by the same amount. Moving forward also removes the driver's and hybrid's floating lift, so it is the way to hit a low punch. These typical angles come from simulating a range of swings, so if the game shows you a different number, type it into the launch angle box.</p>
@@ -690,19 +690,19 @@ class Body {
     const m = Math.hypot(v[0], v[1]), mx = c.vmax * DT; if (m > mx) { v[0] *= mx / m; v[1] *= mx / m; } v[0] *= 1 - c.fric * DT; v[1] *= 1 - c.fric * DT;
     const drag = this.lie && this.at(this.pts[2], this.th, p)[1] < (this.lie === 1 ? -3.9449 : -3.5879) && v[0] > 0; if (drag) for (const k of [0, 1]) v[k] *= 1 - c.fric * DT * (this.lie === 1 ? 3 : 2);
     p[0] += v[0]; p[1] += v[1];
-    const d = wrap(Math.atan2(cen[1] - p[1], cen[0] - p[0]) - 90 * D - this.th), th0 = this.th; this.rv = Math.min(20, (this.rv + Math.abs(d) / D * 10 * DT) * Math.exp(-5 * DT)); if (drag) this.rv *= Math.exp(-5 * DT); this.th += d * Math.min(1, this.rv * DT);
+    const d = wrap(Math.atan2(cen[1] - p[1], cen[0] - p[0]) - 90 * D - this.th); this.rv = Math.min(20, (this.rv + Math.abs(d) / D * 10 * DT) * Math.exp(-5 * DT)); if (drag) this.rv *= Math.exp(-5 * DT); this.th += d * Math.min(1, this.rv * DT);
     const q = this.pts.map(l => this.at(l, this.th, p)), last = this.last; this.last = q; if (!last) return null;
     this.sp.push([this.t, Math.hypot(q[0][0] - last[0][0], q[0][1] - last[0][1]) / DT]); while (this.t - this.sp[0][0] > c.sample) this.sp.shift();
     this.P = Math.min(c.max, this.sp.reduce((a, s) => a + s[1], 0) / this.sp.length * c.powerMult);
-    return this.touch(q, last, th0);
+    return this.touch(q, last);
   }
-  touch(q, last, th0) {
+  touch(q, last) {
     const b = this.ball, h = this.h; if (this.wait > 0 || q[0][0] < last[0][0]) { if (q[0][0] < b[0] - .3) this.over = false; return null; }
     if (q[1][1] < GROUND && Math.abs(q[0][0] - b[0]) < .25) { const was = this.can; this.can = false; this.over = true; return was ? { type: 'Ground', P: this.P, loft: h[3] + this.th / D } : null; } this.can = true;
     for (let k = 1; k <= 40; k++) {
       const f = k / 40, ip = i => [last[i][0] + (q[i][0] - last[i][0]) * f, last[i][1] + (q[i][1] - last[i][1]) * f], T = ip(1), B = ip(2); if (!near(T, B, b)) continue;
       let ty = 'Good'; if (B[1] > b[1]) ty = (B[1] - b[1]) / .09 > .5 ? 'Topped' : 'Thin'; else if (B[1] < h[4] || T[1] <= b[1]) ty = 'Fat'; else if (!this.lie && Math.abs(Math.hypot(b[0] - B[0], b[1] - B[1]) - Math.hypot(b[0] - T[0], b[1] - T[1])) < .05) ty = 'Perfect';
-      if (this.club === 'Putter' && (ty === 'Fat' || ty === 'Thin')) ty = 'Good'; this.over = true; this.wait = WAIT; return { type: ty, P: this.P, loft: h[3] + (th0 + (this.th - th0) * f) / D };
+      if (this.club === 'Putter' && (ty === 'Fat' || ty === 'Thin')) ty = 'Good'; this.over = true; this.wait = WAIT; /* the game reads the launch angle at the end of the step, before it moves the club back to the ball */ return { type: ty, P: this.P, loft: h[3] + this.th / D };
     }
     if (!this.over && q[0][0] > b[0] + .3 && last[0][0] <= b[0] + .3) { this.over = true; return { type: 'Miss', P: this.P, loft: 0 }; }
     return null;

@@ -29,19 +29,19 @@ class Body {
     const m = Math.hypot(v[0], v[1]), mx = c.vmax * DT; if (m > mx) { v[0] *= mx / m; v[1] *= mx / m; } v[0] *= 1 - c.fric * DT; v[1] *= 1 - c.fric * DT;
     const drag = this.lie && this.at(this.pts[2], this.th, p)[1] < (this.lie === 1 ? -3.9449 : -3.5879) && v[0] > 0; if (drag) for (const k of [0, 1]) v[k] *= 1 - c.fric * DT * (this.lie === 1 ? 3 : 2);
     p[0] += v[0]; p[1] += v[1];
-    const d = wrap(Math.atan2(cen[1] - p[1], cen[0] - p[0]) - 90 * D - this.th), th0 = this.th; this.rv = Math.min(20, (this.rv + Math.abs(d) / D * 10 * DT) * Math.exp(-5 * DT)); if (drag) this.rv *= Math.exp(-5 * DT); this.th += d * Math.min(1, this.rv * DT);
+    const d = wrap(Math.atan2(cen[1] - p[1], cen[0] - p[0]) - 90 * D - this.th); this.rv = Math.min(20, (this.rv + Math.abs(d) / D * 10 * DT) * Math.exp(-5 * DT)); if (drag) this.rv *= Math.exp(-5 * DT); this.th += d * Math.min(1, this.rv * DT);
     const q = this.pts.map(l => this.at(l, this.th, p)), last = this.last; this.last = q; if (!last) return null;
     this.sp.push([this.t, Math.hypot(q[0][0] - last[0][0], q[0][1] - last[0][1]) / DT]); while (this.t - this.sp[0][0] > c.sample) this.sp.shift();
     this.P = Math.min(c.max, this.sp.reduce((a, s) => a + s[1], 0) / this.sp.length * c.powerMult);
-    return this.touch(q, last, th0);
+    return this.touch(q, last);
   }
-  touch(q, last, th0) {
+  touch(q, last) {
     const b = this.ball, h = this.h; if (this.wait > 0 || q[0][0] < last[0][0]) { if (q[0][0] < b[0] - .3) this.over = false; return null; }
     if (q[1][1] < GROUND && Math.abs(q[0][0] - b[0]) < .25) { const was = this.can; this.can = false; this.over = true; return was ? { type: 'Ground', P: this.P, loft: h[3] + this.th / D } : null; } this.can = true;
     for (let k = 1; k <= 40; k++) {
       const f = k / 40, ip = i => [last[i][0] + (q[i][0] - last[i][0]) * f, last[i][1] + (q[i][1] - last[i][1]) * f], T = ip(1), B = ip(2); if (!near(T, B, b)) continue;
       let ty = 'Good'; if (B[1] > b[1]) ty = (B[1] - b[1]) / .09 > .5 ? 'Topped' : 'Thin'; else if (B[1] < h[4] || T[1] <= b[1]) ty = 'Fat'; else if (!this.lie && Math.abs(Math.hypot(b[0] - B[0], b[1] - B[1]) - Math.hypot(b[0] - T[0], b[1] - T[1])) < .05) ty = 'Perfect';
-      if (this.club === 'Putter' && (ty === 'Fat' || ty === 'Thin')) ty = 'Good'; this.over = true; this.wait = WAIT; return { type: ty, P: this.P, loft: h[3] + (th0 + (this.th - th0) * f) / D };
+      if (this.club === 'Putter' && (ty === 'Fat' || ty === 'Thin')) ty = 'Good'; this.over = true; this.wait = WAIT; /* the game reads the launch angle at the end of the step, before it moves the club back to the ball */ return { type: ty, P: this.P, loft: h[3] + this.th / D };
     }
     if (!this.over && q[0][0] > b[0] + .3 && last[0][0] <= b[0] + .3) { this.over = true; return { type: 'Miss', P: this.P, loft: 0 }; }
     return null;
